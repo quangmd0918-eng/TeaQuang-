@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide Hoạt Động Lớp Học – Bộ 10 Đề Ôn Tập Cuối HKI Toán 9 (Chuẩn PL5)</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #0f172a;
+        color: #0f172a;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    /* TOP CONTROL BAR */
+    .topbar {
+        background: linear-gradient(90deg, #0f172a, #1e3a8a, #0f172a);
+        color: white;
+        padding: 8px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border-bottom: 2px solid #38bdf8;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+    }
+    .exam-select-wrap { display: flex; align-items: center; gap: 8px; }
+    .exam-select {
+        background: #0f172a;
+        color: #fde047;
+        border: 2px solid #38bdf8;
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 14.5px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+    .scoreboard { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tcard {
+        background: rgba(15, 23, 42, 0.85);
+        border: 2px solid #475569;
+        border-radius: 8px;
+        padding: 3px 8px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+    }
+    .tcard.t1 { border-color: #f43f5e; }
+    .tcard.t2 { border-color: #3b82f6; }
+    .tcard.t3 { border-color: #10b981; }
+    .tcard.t4 { border-color: #f59e0b; }
+    .tscore { font-size: 17px; font-weight: 900; color: #fde047; min-width: 26px; text-align: center; }
+    .sb { border: none; border-radius: 4px; padding: 2px 6px; font-weight: 800; cursor: pointer; font-size: 11px; color: white; }
+    .sb.p5 { background: #0284c7; }
+    .sb.p10 { background: #16a34a; }
+    .sb.m5 { background: #dc2626; }
+    .tool-btn {
+        background: #1e293b; color: #e2e8f0; border: 1px solid #475569;
+        border-radius: 7px; padding: 5px 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tool-btn:hover { border-color: #38bdf8; color: white; }
+
+    /* STAGE */
+    .stage-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        overflow: hidden;
+    }
+    .slide {
+        width: 100%;
+        max-width: 1260px;
+        height: 100%;
+        max-height: 730px;
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .slide-hdr {
+        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+        color: white;
+        padding: 13px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+    }
+    .slide-hdr.green { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); }
+    .slide-hdr.amber { background: linear-gradient(135deg, #9a3412 0%, #ea580c 100%); }
+    .slide-hdr.purple { background: linear-gradient(135deg, #581c87 0%, #9333ea 100%); }
+    .slide-hdr h2 { margin: 0; font-size: 20.5px; }
+    .timer-box {
+        display: flex; align-items: center; gap: 8px;
+        background: rgba(15,23,42,0.35); padding: 4px 12px; border-radius: 24px;
+    }
+    .timer-val { font-size: 20px; font-weight: 900; color: #fde047; min-width: 62px; text-align: center; }
+    .tbtn {
+        border: none; border-radius: 6px; padding: 4px 9px; font-weight: 800; font-size: 12.5px;
+        cursor: pointer; background: #ffffff; color: #0f172a;
+    }
+
+    .slide-body {
+        flex: 1;
+        padding: 18px 26px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* COVER */
+    .cover {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: radial-gradient(circle at top right, #eff6ff, #ffffff 65%);
+        padding: 20px;
+    }
+    .road-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        width: 100%;
+        max-width: 960px;
+        margin: 18px 0 22px;
+    }
+    @media (max-width: 780px) { .road-grid { grid-template-columns: 1fr 1fr; } }
+    .road-card {
+        background: white;
+        border: 2px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 12px 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: left;
+    }
+    .road-card:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37,99,235,0.16); }
+    .road-card b { color: #1e3a8a; font-size: 15px; display: block; margin-bottom: 3px; }
+    .road-card span { font-size: 13.5px; color: #475569; }
+
+    /* CARDS & BOXES */
+    .expr-banner {
+        font-size: 27px;
+        font-weight: 900;
+        text-align: center;
+        color: #1e3a8a;
+        background: #eff6ff;
+        border: 2.5px solid #93c5fd;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 14px;
+    }
+    .trap-box {
+        background: #fff1f2;
+        border: 2px solid #fda4af;
+        border-left: 6px solid #e11d48;
+        border-radius: 10px;
+        padding: 13px 16px;
+        font-size: 17.5px;
+        color: #881337;
+        margin-bottom: 14px;
+        line-height: 1.5;
+    }
+    .tip-box {
+        background: #fffbeb;
+        border: 2px solid #fde68a;
+        border-left: 6px solid #d97706;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 16.5px;
+        color: #78350f;
+        margin-bottom: 12px;
+        line-height: 1.5;
+    }
+    .tree-box {
+        background: #faf5ff;
+        border: 2px solid #d8b4fe;
+        border-left: 6px solid #9333ea;
+        border-radius: 10px;
+        padding: 13px 16px;
+        font-size: 16.5px;
+        color: #3b0764;
+        margin-bottom: 12px;
+        line-height: 1.55;
+    }
+    .step-item {
+        background: #f0fdf4;
+        border: 1.5px solid #86efac;
+        border-left: 5px solid #16a34a;
+        border-radius: 9px;
+        padding: 11px 15px;
+        font-size: 17.5px;
+        margin-bottom: 9px;
+        line-height: 1.5;
+        animation: fadeIn 0.3s ease;
+    }
+    .two-col { display: flex; gap: 22px; flex: 1; align-items: stretch; }
+    @media (max-width: 820px) { .two-col { flex-direction: column; } }
+    .col-l { flex: 0.92; display: flex; flex-direction: column; gap: 10px; }
+    .col-r { flex: 1.15; display: flex; flex-direction: column; }
+    .prob-box {
+        background: #f8fafc; border-left: 5px solid #2563eb; border-radius: 10px;
+        padding: 13px 15px; font-size: 17px; line-height: 1.5; font-weight: 600;
+    }
+    .svg-card {
+        flex: 1; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px;
+        display: flex; align-items: center; justify-content: center; padding: 10px;
+    }
+
+    /* RELAY 3 COLUMNS (Câu 2) */
+    .relay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+    @media (max-width: 820px) { .relay-grid { grid-template-columns: 1fr; } }
+    .relay-card {
+        background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px;
+        padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .relay-card h3 { margin: 0 0 8px; font-size: 17px; color: #1e3a8a; }
+    .relay-eq {
+        font-size: 19px; font-weight: 800; background: white; border: 1.5px solid #93c5fd;
+        border-radius: 8px; padding: 12px; text-align: center; margin-bottom: 10px; color: #0f172a;
+    }
+    .relay-sol {
+        display: none; background: #dcfce7; border-left: 4px solid #16a34a; border-radius: 7px;
+        padding: 10px 12px; font-size: 15.5px; color: #14532d; margin-top: 8px; line-height: 1.5;
+    }
+
+    /* TRIG QUIZ BUTTONS (Câu 3) */
+    .trig-btns { display: flex; gap: 14px; margin: 12px 0; }
+    .trig-btn {
+        flex: 1; padding: 14px; font-size: 21px; font-weight: 900; border-radius: 12px;
+        border: 2.5px solid #cbd5e1; background: white; color: #1e3a8a; cursor: pointer; transition: all 0.2s;
+    }
+    .trig-btn:hover { border-color: #2563eb; background: #eff6ff; }
+    .trig-btn.ok { background: #16a34a; color: white; border-color: #15803d; }
+    .trig-btn.no { background: #dc2626; color: white; border-color: #991b1b; animation: shake 0.35s; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+    /* BUTTONS */
+    .btn {
+        border: none; border-radius: 10px; padding: 9px 17px; font-size: 15px;
+        font-weight: 700; cursor: pointer; color: white; transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-blue { background: #2563eb; }
+    .btn-green { background: #16a34a; }
+    .btn-amber { background: #d97706; }
+    .btn-purple { background: #7c3aed; }
+    .btn-rose { background: #e11d48; }
+    .btn-slate { background: #475569; }
+
+    /* PODIUM MODAL */
+    .modal-bg {
+        display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.82);
+        align-items: center; justify-content: center; z-index: 100;
+    }
+    .modal-box {
+        background: white; border-radius: 18px; padding: 28px 34px; max-width: 560px; width: 92%;
+        text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .podium-row {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 10px 16px; margin: 8px 0; border-radius: 10px; font-size: 19px; font-weight: 800;
+        background: #f8fafc; border: 2px solid #e2e8f0;
+    }
+    .podium-row.first { background: #fef9c3; border-color: #eab308; color: #854d0e; font-size: 22px; }
+
+    /* FOOTER */
+    .footer {
+        background: #1e293b; border-top: 1px solid #334155; padding: 9px 20px;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+    }
+    .dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .dot {
+        padding: 5px 12px; border-radius: 18px; background: #0f172a; color: #94a3b8;
+        font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #334155;
+    }
+    .dot.active { background: #2563eb; color: white; border-color: #60a5fa; }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:translateY(0)} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="exam-select-wrap">
+        <span style="font-weight:800; color:#38bdf8; font-size:14.5px;">🎯 CHỌN ĐỀ:</span>
+        <select class="exam-select" id="examSelect" onchange="selectExam(parseInt(this.value))"></select>
+    </div>
+    <div class="scoreboard">
+        <div class="tcard t1"><b style="color:#fda4af;">Tổ 1</b><span class="tscore" id="sc1">0</span><button class="sb p5" onclick="addSc(1,5)">+5</button><button class="sb p10" onclick="addSc(1,10)">+10</button><button class="sb m5" onclick="addSc(1,-5)">-5</button></div>
+        <div class="tcard t2"><b style="color:#93c5fd;">Tổ 2</b><span class="tscore" id="sc2">0</span><button class="sb p5" onclick="addSc(2,5)">+5</button><button class="sb p10" onclick="addSc(2,10)">+10</button><button class="sb m5" onclick="addSc(2,-5)">-5</button></div>
+        <div class="tcard t3"><b style="color:#6ee7b7;">Tổ 3</b><span class="tscore" id="sc3">0</span><button class="sb p5" onclick="addSc(3,5)">+5</button><button class="sb p10" onclick="addSc(3,10)">+10</button><button class="sb m5" onclick="addSc(3,-5)">-5</button></div>
+        <div class="tcard t4"><b style="color:#fcd34d;">Tổ 4</b><span class="tscore" id="sc4">0</span><button class="sb p5" onclick="addSc(4,5)">+5</button><button class="sb p10" onclick="addSc(4,10)">+10</button><button class="sb m5" onclick="addSc(4,-5)">-5</button></div>
+    </div>
+    <div style="display:flex; gap:6px;">
+        <button class="tool-btn" onclick="showPodium()">🏆 Xếp hạng</button>
+        <button class="tool-btn" id="muteBtn" onclick="toggleMute()">🔊 Tiếng</button>
+        <button class="tool-btn" onclick="toggleFS()">⛶ Full (F)</button>
+    </div>
+</div>
+
+<div class="stage-wrap">
+    <div class="slide" id="slideEl"></div>
+</div>
+
+<div class="footer">
+    <button class="btn btn-slate" onclick="prevSlide()">⬅ Hoạt động trước (←)</button>
+    <div class="dots" id="dotsEl"></div>
+    <button class="btn btn-blue" onclick="nextSlide()">Hoạt động tiếp (→) ➡</button>
+</div>
+
+<div class="modal-bg" id="podiumModal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-box">
+        <h2 style="margin:0 0 12px; color:#1e3a8a; font-size:26px;">🏆 BẢNG VINH DANH THI ĐUA LỚP HỌC</h2>
+        <div id="podiumList"></div>
+        <div style="margin-top:18px; display:flex; gap:10px; justify-content:center;">
+            <button class="btn btn-slate" onclick="resetScores()">↺ Đặt điểm về 0</button>
+            <button class="btn btn-blue" onclick="document.getElementById('podiumModal').style.display='none'">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const EXAMS = [{"num": "01", "theme": "Bến Bạch Đằng – Tháp Bitexco", "c1": {"expr": "A = 3√12 − 2√27 + √(2 − √3)² + 6/√3", "trap": "Bạn Vuông làm: √(2 − √3)² = √3 − 2 (do nghĩ √3 > 2) và 6/√3 = 3√3. Em hãy phát hiện CẢ HAI lỗi sai của bạn Vuông!", "steps": ["Bước 1 (Đưa thừa số ra ngoài & Trục căn): 3√12 = 6√3; 2√27 = 6√3; 6/√3 = 2√3.", "Bước 2 (Xét dấu giá trị tuyệt đối): Vì 2 = √4 > √3 nên |2 − √3| = 2 − √3.", "Bước 3 (Rút gọn chốt kết quả): A = 6√3 − 6√3 + 2 − √3 + 2√3 = <b>2 + √3</b>."]}, "c2": {"a": "(2x − 5)(3x + 6) = 0", "a_sol": "2x − 5 = 0 hoặc 3x + 6 = 0 ⇔ <b>x = 5/2 hoặc x = −2</b>.", "b": "(x + 2)/(x − 2) − (x − 1)/x = 13/[x(x − 2)]", "b_trap": "ĐKXĐ: x ≠ 0 và x ≠ 2. Cẩn thận dấu TRỪ trước ngoặc (x − 1)(x − 2)!", "b_sol": "Quy đồng: x(x+2) − (x−1)(x−2) = 13 ⇔ (x²+2x) − (x²−3x+2) = 13 ⇔ 5x − 2 = 13 ⇔ <b>x = 3</b> (thỏa mãn ĐKXĐ).", "c": "4x − 7 ≤ 2x + 3", "c_sol": "4x − 2x ≤ 3 + 7 ⇔ 2x ≤ 10 ⇔ <b>x ≤ 5</b>."}, "c3": {"text": "Từ điểm B cách chân tháp Bitexco BH = 310 m, nhìn thấy đỉnh A dưới góc nâng ∠ABH = 40°15′. Tính chiều cao AH (làm tròn đến hàng đơn vị).", "svg": "<svg viewBox=\"0 0 320 155\" width=\"100%\" height=\"185\">\n        <line x1=\"20\" y1=\"130\" x2=\"295\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <polygon points=\"80,130 80,22 255,130\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.6\"/>\n        <rect x=\"80\" y=\"116\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n        <path d=\"M 220 130 A 35 35 0 0 1 226 112\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n        <text x=\"72\" y=\"16\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n        <text x=\"72\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">H</text>\n        <text x=\"256\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n        <text x=\"18\" y=\"82\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">AH = ?</text>\n        <text x=\"148\" y=\"148\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">310 m</text>\n        <text x=\"178\" y=\"64\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\"></text>\n        <text x=\"190\" y=\"122\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">40°15′</text>\n    </svg>", "quiz_q": "Biết cạnh KỀ (BH = 310 m) và cần tìm cạnh ĐỐI (AH) của góc 40°15′. Ta chọn tỉ số lượng giác nào?", "quiz_ans": "tan", "sol": "Trong ΔABH vuông tại H: <b>AH = BH · tan 40°15′ = 310 · tan 40°15′ ≈ 262,48 ≈ 262 (m)</b>."}, "c4": {"text": "Bồn hoa gồm hình chữ nhật 2x × x (m) và 2 nửa hình tròn gắn hai chiều rộng. a) Viết biểu thức C và S (π ≈ 3,14). b) Tính S và chi phí trồng cỏ (150 000 đ/m²) khi x = 4 m.", "svg": "<svg viewBox=\"0 0 320 120\" width=\"100%\" height=\"165\">\n        <path d=\"M 90 22 L 230 22 A 40 40 0 0 1 230 102 L 90 102 A 40 40 0 0 1 90 22 Z\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.8\"/>\n        <line x1=\"90\" y1=\"22\" x2=\"90\" y2=\"102\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n        <line x1=\"230\" y1=\"22\" x2=\"230\" y2=\"102\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n        <text x=\"140\" y=\"16\" font-size=\"14\" font-weight=\"bold\">2x (m)</text>\n        <text x=\"98\" y=\"66\" font-size=\"14\" font-weight=\"bold\">x (m)</text>\n    </svg>", "tip": "💡 Mẹo nhìn hình 5 giây: 2 nửa hình tròn đường kính x ghép lại thành ĐÚNG 1 HÌNH TRÒN bán kính R = 0,5x! Khi tính chu vi ngoài, KHÔNG cộng 2 nét đứt bên trong!", "sol_a": "• Chu vi: C = 2·(2x) + πx = 4x + 3,14x = <b>7,14x (m)</b>.<br>• Diện tích: S = 2x·x + 3,14·(0,5x)² = 2x² + 0,785x² = <b>2,785x² (m²)</b>.", "sol_b": "Khi x = 4: S = 2,785 · 16 = <b>44,56 (m²)</b>.<br>Tổng chi phí: 44,56 · 150 000 = <b>6 684 000 (đồng)</b>."}, "c5": {"text": "Nhà sách nhập 500 quyển vở gồm vở 96 trang (8 000 đ/quyển) và vở 200 trang (15 000 đ/quyển). Bán hết thu được 5 750 000 đồng. Hỏi số vở mỗi loại?", "steps": ["Bước 1 (Gọi ẩn & ĐK): Gọi x, y (quyển; x, y ∈ ℕ*) là số vở 96 trang và 200 trang.", "Bước 2 (Phương trình tổng số lượng): <b>x + y = 500</b>.", "Bước 3 (Phương trình tổng doanh thu): 8 000x + 15 000y = 5 750 000 ⇔ <b>8x + 15y = 5 750</b>.", "Bước 4 (Giải hệ & Kết luận): Giải hệ được <b>x = 250; y = 250</b> (thỏa mãn). Vậy nhà sách nhập mỗi loại 250 quyển."]}, "c6": {"text": "Cho (O; R), OA = 2R, hai tiếp tuyến AB, AC. a) Chứng minh OA ⊥ BC tại H; tính AB, OH. b) Đường kính BD, AD cắt (O) tại E. Chứng minh CD ∥ OA và AE·AD = AH·AO.", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN (Ý b):</b><br>• Muốn chứng minh <b>AE · AD = AH · AO</b> ⇐ Cùng chứng minh hai tích đều bằng <b>AB²</b>!<br>• AE · AD = AB² ⇐ <b>ΔAEB ∽ ΔABD (g.g)</b> (vì ∠BED = 90° do trung tuyến OE = BD/2 ⇒ BE ⊥ AD).<br>• AH · AO = AB² ⇐ <b>ΔAHB ∽ ΔABO (g.g)</b> (cùng vuông & chung góc ∠BAO).", "sol_a": "AB = AC và OB = OC = R ⇒ OA là trung trực của BC ⇒ <b>OA ⊥ BC tại H</b>.<br>ΔABO vuông tại B: <b>AB = √(4R² − R²) = R√3</b>. ΔOHB ∽ ΔOBA (g.g) ⇒ <b>OH = OB²/OA = R/2</b>.", "sol_b": "• ΔBCD có trung tuyến OC = BD/2 ⇒ ∠BCD = 90° ⇒ CD ⊥ BC; mà OA ⊥ BC ⇒ <b>CD ∥ OA</b>.<br>• Tương tự ΔBED vuông tại E ⇒ BE ⊥ AD. Từ ΔAEB ∽ ΔABD và ΔAHB ∽ ΔABO suy ra <b>AE·AD = AB² = AH·AO</b>."}}, {"num": "02", "theme": "Cảng Cát Lái & Thang Cứu Hỏa", "c1": {"expr": "B = 2√45 − √80 + √(√5 − 3)² − 10/√5", "trap": "Bạn Vuông viết: √(√5 − 3)² = √5 − 3! Em hãy kiểm tra xem √5 lớn hơn hay nhỏ hơn 3 nhé!", "steps": ["Bước 1: 2√45 = 6√5; √80 = 4√5; 10/√5 = 2√5.", "Bước 2: Vì √5 < √9 = 3 nên |√5 − 3| = 3 − √5 (phải ĐỔI DẤU!).", "Bước 3: B = 6√5 − 4√5 + (3 − √5) − 2√5 = <b>3 − √5</b>."]}, "c2": {"a": "(4x + 1)(x − 3) = 0", "a_sol": "4x + 1 = 0 hoặc x − 3 = 0 ⇔ <b>x = −1/4 hoặc x = 3</b>.", "b": "3/(x + 1) + 2/(x − 1) = (4x + 2)/(x² − 1)", "b_trap": "ĐKXĐ: x ≠ ±1. Chú ý x² − 1 = (x − 1)(x + 1) là mẫu thức chung!", "b_sol": "Quy đồng: 3(x − 1) + 2(x + 1) = 4x + 2 ⇔ 5x − 1 = 4x + 2 ⇔ <b>x = 3</b> (nhận).", "c": "5 − 3x > 2x − 10", "c_sol": "−5x > −15 ⇔ <b>x < 3</b> (chia số âm −5 phải ĐỔI CHIỀU BPT!)."}, "c3": {"text": "Thang cứu hỏa AC = 13 m, chân thang cách tường BC = 5 m. Tính góc nghiêng α (làm tròn đến phút) và độ cao AB đầu thang chạm tường.", "svg": "<svg viewBox=\"0 0 320 155\" width=\"100%\" height=\"185\">\n        <line x1=\"20\" y1=\"130\" x2=\"295\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <polygon points=\"80,130 80,22 255,130\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.6\"/>\n        <rect x=\"80\" y=\"116\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n        <path d=\"M 220 130 A 35 35 0 0 1 226 112\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n        <text x=\"72\" y=\"16\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n        <text x=\"72\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n        <text x=\"256\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n        <text x=\"18\" y=\"82\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">AB = ?</text>\n        <text x=\"148\" y=\"148\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">5 m</text>\n        <text x=\"178\" y=\"64\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">13 m</text>\n        <text x=\"190\" y=\"122\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">α = ?</text>\n    </svg>", "quiz_q": "Biết cạnh KỀ (BC = 5 m) và cạnh HUYỀN (AC = 13 m). Để tính góc α ta dùng tỉ số nào?", "quiz_ans": "cos", "sol": "cos α = BC/AC = 5/13 ⇒ <b>α ≈ 67°23′</b>.<br>Định lí Pythagore: <b>AB = √(13² − 5²) = 12 (m)</b>."}, "c4": {"text": "Vườn hình vuông cạnh x (m) (x > 4), đào 4 ao cá hình quạt 90° bán kính 2 m ở 4 góc. a) Viết S trồng rau theo x. b) Tìm x biết S = 131,44 m².", "svg": "<svg viewBox=\"0 0 220 142\" width=\"100%\" height=\"175\">\n        <rect x=\"52\" y=\"18\" width=\"114\" height=\"114\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.4\"/>\n        <path d=\"M 52 18 L 84 18 A 32 32 0 0 1 52 50 Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n        <path d=\"M 166 18 L 134 18 A 32 32 0 0 0 166 50 Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n        <path d=\"M 52 132 L 84 132 A 32 32 0 0 0 52 100 Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n        <path d=\"M 166 132 L 134 132 A 32 32 0 0 1 166 100 Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n        <text x=\"92\" y=\"13\" font-size=\"13.5\" font-weight=\"bold\">x (m)</text>\n        <text x=\"56\" y=\"36\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">2m</text>\n    </svg>", "tip": "💡 Mẹo nhìn hình 5 giây: 4 hình quạt góc 90° (4 × 90° = 360°) ghép lại thành ĐÚNG 1 HÌNH TRÒN bán kính 2 m!", "sol_a": "Diện tích 4 ao cá: 3,14 · 2² = 12,56 (m²).<br>Diện tích phần trồng rau: <b>S = x² − 12,56 (m²)</b>.", "sol_b": "x² − 12,56 = 131,44 ⇔ x² = 144. Vì x > 4 nên <b>x = 12 (m)</b>."}, "c5": {"text": "Đội xe cảng Cát Lái có 15 xe gồm xe tải nhỏ (4 tấn/chuyến) và xe tải lớn (7 tấn/chuyến). Một lượt chở đầy tải được 81 tấn. Hỏi số xe mỗi loại?", "steps": ["Bước 1 (Gọi ẩn): Gọi x, y (xe; x, y ∈ ℕ*) là số xe tải nhỏ và xe tải lớn.", "Bước 2 (PT tổng số xe): <b>x + y = 15</b>.", "Bước 3 (PT tổng tải trọng): <b>4x + 7y = 81</b>.", "Bước 4 (Giải hệ): Thế x = 15 − y ⇒ 4(15 − y) + 7y = 81 ⇔ 3y = 21 ⇒ <b>y = 7, x = 8</b>. Vậy có 8 xe nhỏ và 7 xe lớn."]}, "c6": {"text": "Nửa đường tròn (O; R) đường kính AB, 2 tiếp tuyến Ax, By; tiếp tuyến tại M cắt Ax, By tại C, D. a) CM ∠COD = 90° và CD = AC + BD. b) CM AC·BD = R² và đường tròn đường kính CD tiếp xúc AB.", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN (Ý b):</b><br>• Muốn chứng minh đường tròn đường kính CD tiếp xúc AB ⇐ Gọi I là trung điểm CD (tâm), chứng minh <b>IO là bán kính</b> (IO = CD/2) và <b>IO ⊥ AB tại O</b>!<br>• IO = CD/2 ⇐ Trung tuyến ứng với cạnh huyền CD trong ΔCOD vuông tại O.<br>• IO ⊥ AB ⇐ IO là đường trung bình hình thang vuông ABDC ⇒ IO ∥ AC ⊥ AB!", "sol_a": "OC, OD là phân giác 2 góc kề bù ∠AOM, ∠BOM ⇒ <b>∠COD = 90°</b>. Có CA = CM, DB = DM ⇒ <b>CD = AC + BD</b>.", "sol_b": "• ΔOMC ∽ ΔDMO (g.g) ⇒ CM·DM = OM² ⇒ <b>AC·BD = R²</b>.<br>• I là trung điểm CD ⇒ IO = CD/2 và IO là đường trung bình hình thang vuông ABDC ⇒ IO ⊥ AB tại O ⇒ đường tròn (I; CD/2) tiếp xúc AB tại O."}}, {"num": "03", "theme": "Hải Trình Biển Đông & Biển Quảng Cáo", "c1": {"expr": "C = √50 − 3√18 + 4/√2 + √(1 − √2)²", "trap": "Bạn Vuông rút gọn: √(1 − √2)² = 1 − √2 và 4/√2 = 4√2. Cả lớp tìm ngay 2 lỗi sai!", "steps": ["Bước 1: √50 = 5√2; 3√18 = 9√2; 4/√2 = 2√2.", "Bước 2: Vì 1 < √2 nên |1 − √2| = √2 − 1.", "Bước 3: C = 5√2 − 9√2 + 2√2 + √2 − 1 = <b>−1 − √2</b>."]}, "c2": {"a": "(5x − 2)(2x + 7) = 0", "a_sol": "<b>x = 2/5 hoặc x = −7/2</b>.", "b": "(x − 1)/(x + 2) + 2/(x − 2) = (x² + 2)/(x² − 4)", "b_trap": "ĐKXĐ: x ≠ ±2. Nhân (x − 1)(x − 2) = x² − 3x + 2 cẩn thận dấu!", "b_sol": "(x−1)(x−2) + 2(x+2) = x² + 2 ⇔ x² − x + 6 = x² + 2 ⇔ −x = −4 ⇔ <b>x = 4</b> (nhận).", "c": "(2x − 1)/3 ≥ (x + 4)/2", "c_sol": "Nhân hai vế với 6 (> 0): 2(2x − 1) ≥ 3(x + 4) ⇔ 4x − 2 ≥ 3x + 12 ⇔ <b>x ≥ 14</b>."}, "c3": {"text": "Tàu đi thẳng từ A lệch 35° về phía Đông so với hướng Bắc, vận tốc 24 km/h trong 2 giờ 30 phút đến B. Tính khoảng cách BH từ B đến trục Bắc – Nam.", "svg": "<svg viewBox=\"0 0 310 155\" width=\"100%\" height=\"185\">\n        <line x1=\"85\" y1=\"135\" x2=\"85\" y2=\"24\" stroke=\"#1e3a8a\" stroke-width=\"2.4\"/>\n        <line x1=\"85\" y1=\"24\" x2=\"220\" y2=\"24\" stroke=\"#dc2626\" stroke-width=\"2.4\" stroke-dasharray=\"5,4\"/>\n        <line x1=\"85\" y1=\"135\" x2=\"220\" y2=\"24\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n        <rect x=\"85\" y=\"24\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/>\n        <path d=\"M 85 95 A 40 40 0 0 1 115 108\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n        <text x=\"70\" y=\"16\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Bắc</text>\n        <text x=\"66\" y=\"30\" font-size=\"15\" font-weight=\"bold\">H</text>\n        <text x=\"226\" y=\"30\" font-size=\"15\" font-weight=\"bold\">B</text>\n        <text x=\"68\" y=\"142\" font-size=\"15\" font-weight=\"bold\">A</text>\n        <text x=\"90\" y=\"92\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">35°</text>\n        <text x=\"155\" y=\"95\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">60 km</text>\n        <text x=\"135\" y=\"18\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">BH = ?</text>\n    </svg>", "quiz_q": "Sau khi tính cạnh HUYỀN AB = 60 km, muốn tính cạnh ĐỐI (BH) của góc 35° ta dùng tỉ số nào?", "quiz_ans": "sin", "sol": "Đổi 2h30′ = 2,5 h ⇒ AB = 24 · 2,5 = 60 km.<br><b>BH = AB · sin 35° = 60 · sin 35° ≈ 34,4 (km)</b>."}, "c4": {"text": "Tấm biển hình chữ nhật (x + 3) × x (m) (x > 2), khoét lỗ tròn bán kính 1 m ở giữa. a) Viết S còn lại theo x. b) Tính S khi x = 3 m và độ dài viền nhôm bọc lỗ tròn.", "svg": "<svg viewBox=\"0 0 290 128\" width=\"100%\" height=\"168\">\n        <rect x=\"42\" y=\"22\" width=\"182\" height=\"90\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.5\"/>\n        <circle cx=\"133\" cy=\"67\" r=\"25\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/>\n        <line x1=\"133\" y1=\"67\" x2=\"158\" y2=\"67\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n        <text x=\"108\" y=\"16\" font-size=\"14\" font-weight=\"bold\">x + 3 (m)</text>\n        <text x=\"230\" y=\"72\" font-size=\"14\" font-weight=\"bold\">x (m)</text>\n        <text x=\"136\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">1 m</text>\n    </svg>", "tip": "💡 Chú ý điều kiện x > 2: Lỗ tròn bán kính 1 m có đường kính 2 m nên chiều rộng x phải lớn hơn 2 m! Viền nhôm bọc lỗ tròn chính là CHU VI hình tròn 2πr!", "sol_a": "<b>S = x(x + 3) − 3,14·1² = x² + 3x − 3,14 (m²)</b>.", "sol_b": "Khi x = 3: <b>S = 9 + 9 − 3,14 = 14,86 (m²)</b>.<br>Độ dài viền nhôm: <b>C = 2 · 3,14 · 1 = 6,28 (m)</b>."}, "c5": {"text": "Hai công nhân làm chung 6 giờ xong việc. Nếu người I làm 3 giờ, người II làm 4 giờ thì được 60% công việc. Hỏi làm riêng mỗi người mất bao lâu?", "steps": ["Bước 1 (Gọi ẩn): Gọi x, y (giờ; x, y > 6) là thời gian làm riêng của người I và II. Trong 1 giờ họ làm được 1/x và 1/y công việc.", "Bước 2 (PT làm chung): <b>1/x + 1/y = 1/6</b>.", "Bước 3 (PT làm 3h + 4h): 60% = 3/5 ⇒ <b>3/x + 4/y = 3/5</b>.", "Bước 4 (Đặt ẩn phụ u = 1/x, v = 1/y): Giải hệ được u = 1/15, v = 1/10 ⇒ <b>x = 15 giờ, y = 10 giờ</b>."]}, "c6": {"text": "Từ M ngoài (O; R) với OM = 2R, kẻ 2 tiếp tuyến MA, MB; H = OM ∩ AB. a) CM OM ⊥ AB tại H, tính MA, AB. b) Đường kính AC, MC cắt (O) tại D. CM BC ∥ OM và MD·MC = MH·MO.", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN (Ý b):</b><br>• Muốn chứng minh <b>MD · MC = MH · MO</b> ⇐ Chứng minh cùng bằng <b>MA²</b>!<br>• MD · MC = MA² ⇐ <b>ΔMDA ∽ ΔMAC (g.g)</b> (vì OD = AC/2 ⇒ ∠ADC = 90° ⇒ AD ⊥ MC).<br>• MH · MO = MA² ⇐ <b>ΔMHA ∽ ΔMAO (g.g)</b>.", "sol_a": "OM là trung trực AB ⇒ <b>OM ⊥ AB tại H</b>. <b>MA = R√3</b>; sin∠AMO = 1/2 ⇒ ∠AMB = 60° ⇒ ΔMAB đều ⇒ <b>AB = R√3</b>.", "sol_b": "• OB = AC/2 ⇒ ∠ABC = 90° ⇒ BC ⊥ AB ⇒ <b>BC ∥ OM</b>.<br>• OD = AC/2 ⇒ AD ⊥ MC. Từ ΔMDA ∽ ΔMAC và ΔMHA ∽ ΔMAO ⇒ <b>MD·MC = MA² = MH·MO</b>."}}, {"num": "04", "theme": "Cột Cờ Sân Trường & Ca Nô Trên Sông", "c1": {"expr": "D = 4√20 − 3√45 + 15/√5 − √(3 − √5)²", "trap": "Bạn Vuông phá ngoặc: −(3 − √5) = −3 − √5 (quên đổi dấu hạng tử thứ hai!). Các tổ có nhận ra bẫy dấu trừ trước ngoặc không?", "steps": ["Bước 1: 4√20 = 8√5; 3√45 = 9√5; 15/√5 = 3√5.", "Bước 2: Vì 3 = √9 > √5 nên |3 − √5| = 3 − √5.", "Bước 3: D = 8√5 − 9√5 + 3√5 − (3 − √5) = 2√5 − 3 + √5 = <b>3√5 − 3</b>."]}, "c2": {"a": "(3x + 9)(4 − 5x) = 0", "a_sol": "<b>x = −3 hoặc x = 4/5</b>.", "b": "2/(x − 3) + 3/(x + 3) = (3x − 5)/(x² − 9)", "b_trap": "ĐKXĐ: x ≠ ±3. Quy đồng mẫu chung (x − 3)(x + 3).", "b_sol": "2(x + 3) + 3(x − 3) = 3x − 5 ⇔ 5x − 3 = 3x − 5 ⇔ 2x = −2 ⇔ <b>x = −1</b> (nhận).", "c": "3(x − 2) + 4 < 5x + 2", "c_sol": "3x − 2 < 5x + 2 ⇔ −2x < 4 ⇔ <b>x > −2</b> (nhớ đổi chiều!)."}, "c3": {"text": "Cột cờ cao AB = 12 m, góc tia nắng với mặt sân ∠ACB = 52°. Tính chiều dài bóng BC (làm tròn 2 chữ số thập phân).", "svg": "<svg viewBox=\"0 0 320 155\" width=\"100%\" height=\"185\">\n        <line x1=\"20\" y1=\"130\" x2=\"295\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <polygon points=\"80,130 80,22 255,130\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.6\"/>\n        <rect x=\"80\" y=\"116\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n        <path d=\"M 220 130 A 35 35 0 0 1 226 112\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n        <text x=\"72\" y=\"16\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n        <text x=\"72\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n        <text x=\"256\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n        <text x=\"18\" y=\"82\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">12 m</text>\n        <text x=\"148\" y=\"148\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">BC = ?</text>\n        <text x=\"178\" y=\"64\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\"></text>\n        <text x=\"190\" y=\"122\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">52°</text>\n    </svg>", "quiz_q": "Biết cạnh ĐỐI (AB = 12 m) và cần tìm cạnh KỀ (BC) của góc 52°. Ta dùng tỉ số nào?", "quiz_ans": "tan", "sol": "Trong ΔABC vuông tại B: tan 52° = AB/BC ⇒ <b>BC = 12 / tan 52° ≈ 9,38 (m)</b>."}, "c4": {"text": "Miếng bìa hình vuông cạnh x (cm) (x > 6) cắt đi hình tròn nội tiếp. a) Viết S bìa còn lại theo x. b) Tìm x biết S = 21,5 cm².", "svg": "<svg viewBox=\"0 0 220 138\" width=\"100%\" height=\"175\">\n        <rect x=\"52\" y=\"18\" width=\"110\" height=\"110\" fill=\"#eff6ff\" stroke=\"#1e3a8a\" stroke-width=\"2.4\"/>\n        <circle cx=\"107\" cy=\"73\" r=\"55\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n        <text x=\"86\" y=\"13\" font-size=\"14\" font-weight=\"bold\">x (cm)</text>\n    </svg>", "tip": "💡 Mẹo nhìn hình 5 giây: Hình tròn nội tiếp hình vuông cạnh x có ĐƯỜNG KÍNH = x ⇒ BÁN KÍNH R = 0,5x!", "sol_a": "<b>S = x² − 3,14·(0,5x)² = x² − 0,785x² = 0,215x² (cm²)</b>.", "sol_b": "0,215x² = 21,5 ⇔ x² = 100 ⇒ <b>x = 10 (cm)</b> (do x > 6)."}, "c5": {"text": "Ca nô xuôi dòng 48 km hết 2 giờ và ngược dòng 48 km hết 3 giờ. Tính vận tốc riêng của ca nô và vận tốc dòng nước.", "steps": ["Bước 1 (Gọi ẩn): Gọi x, y (km/h; x > y > 0) là vận tốc riêng ca nô và vận tốc dòng nước.", "Bước 2 (Vận tốc xuôi dòng): <b>x + y = 48/2 = 24</b>.", "Bước 3 (Vận tốc ngược dòng): <b>x − y = 48/3 = 16</b>.", "Bước 4 (Cộng đại số): 2x = 40 ⇒ <b>x = 20 km/h (ca nô); y = 4 km/h (dòng nước)</b>."]}, "c6": {"text": "Cho (O; R) đường kính AB, C ∈ (O) với AC < BC. Tiếp tuyến tại C cắt tia BA tại D. Kẻ CH ⊥ AB tại H. a) CM ΔABC vuông tại C và OC ⊥ CD. b) CM OH·OD = R² và CA là phân giác ∠HCD.", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN (Ý b):</b><br>• OH · OD = R² ⇐ <b>ΔOHC ∽ ΔOCD (g.g)</b> (cùng vuông & chung ∠COD).<br>• CA là phân giác ∠HCD ⇐ Chứng minh <b>∠ACH = ∠ACD</b> bằng cách cùng chỉ ra cả hai góc đều bằng <b>∠ABC</b>!<br>  - ∠ACH = ∠ABC (cùng phụ ∠CAB).<br>  - ∠ACD = 90° − ∠OCA = 90° − ∠OAC = ∠ABC!", "sol_a": "Trung tuyến OC = AB/2 ⇒ <b>ΔABC vuông tại C</b>; CD là tiếp tuyến tại C ⇒ <b>OC ⊥ CD</b>.", "sol_b": "• ΔOHC ∽ ΔOCD (g.g) ⇒ <b>OH·OD = OC² = R²</b>.<br>• ∠ACH = ∠ABC (cùng phụ ∠CAB) và ∠ACD = 90° − ∠OCA = 90° − ∠OAC = ∠ABC ⇒ ∠ACH = ∠ACD ⇒ <b>CA là phân giác ∠HCD</b>."}}, {"num": "05", "theme": "Cầu Vượt & Tham Quan Địa Đạo Củ Chi", "c1": {"expr": "E = 2√27 − √48 − √(√3 − 2)² + 9/√3", "trap": "Cẩn thận KÉP: Vừa có dấu TRỪ trước căn −√(√3 − 2)², vừa có √3 < 2! Nếu bỏ ngoặc vội rất dễ sai thành −√3 − 2!", "steps": ["Bước 1: 2√27 = 6√3; √48 = 4√3; 9/√3 = 3√3.", "Bước 2: Vì √3 < 2 nên |√3 − 2| = 2 − √3.", "Bước 3: E = 6√3 − 4√3 − (2 − √3) + 3√3 = 5√3 − 2 + √3 = <b>6√3 − 2</b>."]}, "c2": {"a": "(x + 7)(6x − 3) = 0", "a_sol": "<b>x = −7 hoặc x = 1/2</b>.", "b": "x/(x − 1) − 2/(x + 1) = (x² + 3)/(x² − 1)", "b_trap": "🚨 BẪY NGHIỆM NGOẠI LAI! Ai quên đối chiếu ĐKXĐ (x ≠ ±1) sẽ kết luận sai ngay!", "b_sol": "x(x+1) − 2(x−1) = x² + 3 ⇔ −x + 2 = 3 ⇔ x = −1 (LOẠI vì vi phạm ĐKXĐ!). Vậy <b>phương trình vô nghiệm</b>.", "c": "7 − 2(x − 1) ≤ 3x + 4", "c_sol": "9 − 2x ≤ 3x + 4 ⇔ −5x ≤ −5 ⇔ <b>x ≥ 1</b>."}, "c3": {"text": "Đường dốc cầu vượt dài AC = 150 m, độ cao AB = 12 m. Tính góc nghiêng α (làm tròn đến phút) và khoảng cách ngang BC (hàng phần mười).", "svg": "<svg viewBox=\"0 0 320 155\" width=\"100%\" height=\"185\">\n        <line x1=\"20\" y1=\"130\" x2=\"295\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <polygon points=\"80,130 80,22 255,130\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.6\"/>\n        <rect x=\"80\" y=\"116\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n        <path d=\"M 220 130 A 35 35 0 0 1 226 112\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n        <text x=\"72\" y=\"16\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n        <text x=\"72\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n        <text x=\"256\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n        <text x=\"18\" y=\"82\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">12 m</text>\n        <text x=\"148\" y=\"148\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">BC = ?</text>\n        <text x=\"178\" y=\"64\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">150 m</text>\n        <text x=\"190\" y=\"122\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">α = ?</text>\n    </svg>", "quiz_q": "Biết cạnh ĐỐI (AB = 12 m) và cạnh HUYỀN (AC = 150 m). Để tính góc α ta dùng tỉ số nào?", "quiz_ans": "sin", "sol": "sin α = AB/AC = 12/150 = 0,08 ⇒ <b>α ≈ 4°35′</b>.<br><b>BC = √(150² − 12²) ≈ 149,5 (m)</b>."}, "c4": {"text": "Khu vườn HCN 3x × 2x (m) (x > 2), góc vườn có đài phun nước hình quạt 90° bán kính x. a) Viết S vườn còn lại theo x. b) Tính S khi x = 4 m.", "svg": "<svg viewBox=\"0 0 290 128\" width=\"100%\" height=\"168\">\n        <rect x=\"38\" y=\"20\" width=\"186\" height=\"92\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.4\"/>\n        <path d=\"M 38 112 L 38 66 A 46 46 0 0 1 84 112 Z\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.2\"/>\n        <text x=\"112\" y=\"14\" font-size=\"14\" font-weight=\"bold\">3x (m)</text>\n        <text x=\"230\" y=\"70\" font-size=\"14\" font-weight=\"bold\">2x (m)</text>\n        <text x=\"44\" y=\"102\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#0369a1\">R = x</text>\n    </svg>", "tip": "💡 Mẹo nhìn hình 5 giây: Đài phun nước là 1/4 hình tròn bán kính x ⇒ Diện tích đài phun = (1/4)·3,14·x² = 0,785x²!", "sol_a": "<b>S = 3x·2x − 0,785x² = 6x² − 0,785x² = 5,215x² (m²)</b>.", "sol_b": "Khi x = 4: <b>S = 5,215 · 16 = 83,44 (m²)</b>."}, "c5": {"text": "Đoàn HS đi tham quan Địa đạo Củ Chi bằng ô tô. Nếu mỗi xe chở 30 HS thì thừa 25 HS; nếu mỗi xe chở 35 HS thì vừa đủ. Hỏi số HS và số xe?", "steps": ["Bước 1 (Gọi ẩn): Gọi x (xe) và y (học sinh; x, y ∈ ℕ*) là số xe ô tô và số học sinh.", "Bước 2 (Trường hợp 1): Mỗi xe 30 HS thừa 25 HS ⇒ <b>y = 30x + 25</b>.", "Bước 3 (Trường hợp 2): Mỗi xe 35 HS vừa đủ ⇒ <b>y = 35x</b>.", "Bước 4 (Giải hệ): 35x = 30x + 25 ⇔ 5x = 25 ⇒ <b>x = 5 xe; y = 175 học sinh</b>."]}, "c6": {"text": "Cho (O; R), S ngoài (O), 2 tiếp tuyến SA, SB; đường kính AC. a) CM SO ⊥ AB tại H và BC ∥ SO. b) SC cắt (O) tại D (D ≠ C). CM SD·SC = SH·SO và ∠SHD = ∠SCD.", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN (Ý b):</b><br>• Muốn chứng minh <b>∠SHD = ∠SCD</b> ⇐ Chứng minh <b>ΔSHD ∽ ΔSCO (c.g.c)</b>!<br>• Đã có góc ∠S chung, cần tỉ số <b>SD/SO = SH/SC ⇔ SD · SC = SH · SO</b>!<br>• SD · SC = SA² (ΔSDA ∽ ΔSAC) và SH · SO = SA² (ΔSHA ∽ ΔSAO) ⇒ Xong!", "sol_a": "SO là trung trực AB ⇒ <b>SO ⊥ AB tại H</b>. Trung tuyến OB = AC/2 ⇒ ∠ABC = 90° ⇒ BC ⊥ AB ⇒ <b>BC ∥ SO</b>.", "sol_b": "• OD = AC/2 ⇒ AD ⊥ SC. Từ ΔSDA ∽ ΔSAC và ΔSHA ∽ ΔSAO ⇒ <b>SD·SC = SA² = SH·SO</b>.<br>• Suy ra SD/SO = SH/SC và ∠S chung ⇒ ΔSHD ∽ ΔSCO (c.g.c) ⇒ <b>∠SHD = ∠SCD</b>."}}, {"num": "06", "theme": "Sân Bay Tân Sơn Nhất & TP. Thủ Đức", "c1": {"expr": "F = √75 − 2√12 + 12/√3 − √(2√3 − 4)²", "trap": "So sánh nhanh 2√3 và 4: Đưa vào trong căn ta có 2√3 = √12 còn 4 = √16 ⇒ 2√3 < 4!", "steps": ["Bước 1: √75 = 5√3; 2√12 = 4√3; 12/√3 = 4√3.", "Bước 2: Vì √12 < √16 nên |2√3 − 4| = 4 − 2√3.", "Bước 3: F = 5√3 − 4√3 + 4√3 − (4 − 2√3) = <b>7√3 − 4</b>."]}, "c2": {"a": "(7x − 14)(2x + 5) = 0", "a_sol": "<b>x = 2 hoặc x = −5/2</b>.", "b": "4/(x − 2) − 1/(x + 2) = (2x + 15)/(x² − 4)", "b_trap": "ĐKXĐ: x ≠ ±2. Cẩn thận dấu trừ trước (x − 2)!", "b_sol": "4(x + 2) − (x − 2) = 2x + 15 ⇔ 3x + 10 = 2x + 15 ⇔ <b>x = 5</b> (nhận).", "c": "(3x + 1)/4 − 1 < (x − 2)/2", "c_sol": "Nhân hai vế với 4: 3x + 1 − 4 < 2(x − 2) ⇔ 3x − 3 < 2x − 4 ⇔ <b>x < −1</b>."}, "c3": {"text": "Máy bay cất cánh từ Tân Sơn Nhất tạo góc 18° với mặt đất, vận tốc 450 km/h. Sau 2 phút, máy bay ở độ cao BH bao nhiêu mét (làm tròn hàng đơn vị)?", "svg": "<svg viewBox=\"0 0 320 148\" width=\"100%\" height=\"185\">\n        <line x1=\"25\" y1=\"124\" x2=\"295\" y2=\"124\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <line x1=\"65\" y1=\"124\" x2=\"250\" y2=\"24\" stroke=\"#1e3a8a\" stroke-width=\"2.8\"/>\n        <line x1=\"250\" y1=\"24\" x2=\"250\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"2.4\" stroke-dasharray=\"5,4\"/>\n        <rect x=\"236\" y=\"110\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"1.8\"/>\n        <path d=\"M 112 124 A 47 47 0 0 0 107 101\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n        <text x=\"58\" y=\"142\" font-size=\"15\" font-weight=\"bold\">A</text>\n        <text x=\"246\" y=\"142\" font-size=\"15\" font-weight=\"bold\">H</text>\n        <text x=\"255\" y=\"25\" font-size=\"15\" font-weight=\"bold\">B</text>\n        <text x=\"118\" y=\"116\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">18°</text>\n        <text x=\"115\" y=\"64\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">AB = 15 000 m</text>\n        <text x=\"256\" y=\"80\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">BH=?</text>\n    </svg>", "quiz_q": "Sau khi tính quãng đường AB = 15 000 m (cạnh HUYỀN), muốn tìm độ cao BH (cạnh ĐỐI góc 18°) ta dùng tỉ số nào?", "quiz_ans": "sin", "sol": "2 phút = 1/30 giờ ⇒ AB = 450/30 = 15 km = 15 000 m.<br><b>BH = 15 000 · sin 18° ≈ 4 635 (m)</b>."}, "c4": {"text": "Khung cửa sổ gồm HCN rộng 2x, cao 3x (m) và nửa hình tròn đường kính 2x phía trên. a) Viết chu vi ngoài P và diện tích S theo x. b) Tính S khi x = 0,8 m.", "svg": "<svg viewBox=\"0 0 240 150\" width=\"100%\" height=\"175\">\n        <path d=\"M 65 56 A 46 46 0 0 1 157 56 L 157 130 L 65 130 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"2.6\"/>\n        <line x1=\"65\" y1=\"56\" x2=\"157\" y2=\"56\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n        <text x=\"90\" y=\"146\" font-size=\"14\" font-weight=\"bold\">2x (m)</text>\n        <text x=\"164\" y=\"96\" font-size=\"14\" font-weight=\"bold\">3x (m)</text>\n    </svg>", "tip": "💡 Cảnh báo bẫy chu vi: Viền ngoài khung cửa chỉ có 1 đáy dưới (2x) + 2 cạnh bên (6x) + nửa đường tròn (πx) — KHÔNG tính thanh ngang nét đứt ở giữa!", "sol_a": "• P = 2x + 6x + 3,14x = <b>11,14x (m)</b>.<br>• S = 2x·3x + 0,5·3,14·x² = <b>7,57x² (m²)</b>.", "sol_b": "Khi x = 0,8: <b>S = 7,57 · 0,64 = 4,8448 ≈ 4,84 (m²)</b>."}, "c5": {"text": "Siêu thị điện máy bán quạt điều hòa và nồi chiên không dầu tổng niêm yết 5 000 000 đ. Giảm 10% quạt, 20% nồi chiên thì khách trả 4 200 000 đ. Tính giá niêm yết mỗi món.", "steps": ["Bước 1 (Gọi ẩn): Gọi x, y (triệu đồng; x, y > 0) là giá niêm yết quạt điều hòa và nồi chiên.", "Bước 2 (PT tổng giá niêm yết): <b>x + y = 5</b>.", "Bước 3 (PT tiền thực trả: trả 90% quạt và 80% nồi): <b>0,9x + 0,8y = 4,2</b>.", "Bước 4 (Giải hệ): 0,9x + 0,8(5 − x) = 4,2 ⇔ 0,1x = 0,2 ⇒ <b>x = 2 triệu (quạt); y = 3 triệu (nồi chiên)</b>."]}, "c6": {"text": "Cho ΔABC vuông tại A (AB < AC), đường cao AH. Đường tròn (O) đường kính AH cắt AB, AC tại D, E. a) CM ADHE là hình chữ nhật và D, O, E thẳng hàng. b) M là trung điểm BC, CM ME là tiếp tuyến (O).", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN (Ý b):</b><br>• Muốn CM ME là tiếp tuyến (O) tại E ⇐ CM <b>∠MEO = 90°</b> ⇐ CM <b>∠MEC + ∠OEA = 90°</b> (do A, E, C thẳng hàng)!<br>• ∠MEC = ∠C ⇐ ΔBEC vuông có trung tuyến EM = MC.<br>• ∠OEA = ∠OAE = 90° − ∠C ⇐ OA = OE và ΔAHC vuông tại H ⇒ Tổng bằng 90°!", "sol_a": "OD = OE = AH/2 ⇒ ∠ADH = ∠AEH = 90° ⇒ <b>ADHE là hình chữ nhật</b> ⇒ 2 đường chéo cắt nhau tại trung điểm O ⇒ <b>D, O, E thẳng hàng</b>.", "sol_b": "ΔBEC vuông tại E có EM = MC ⇒ ∠MEC = ∠C. Lại có OA = OE ⇒ ∠OEA = ∠OAE = 90° − ∠C.<br>⇒ ∠MEO = 180° − ∠C − (90° − ∠C) = <b>90°</b> ⇒ <b>ME là tiếp tuyến của (O)</b>."}}, {"num": "07", "theme": "Ngọn Hải Đăng & Tổ May Khẩu Trang", "c1": {"expr": "G = 3√8 − 2√32 + √(√2 − 3)² + 6/√2", "trap": "Đố cả lớp tính nhẩm nhanh: Biểu thức này có chứa √2 nhưng kết quả cuối cùng lại là MỘT SỐ NGUYÊN ĐẸP! Số nào đây?", "steps": ["Bước 1: 3√8 = 6√2; 2√32 = 8√2; 6/√2 = 3√2.", "Bước 2: Vì √2 < 3 nên |√2 − 3| = 3 − √2.", "Bước 3: G = 6√2 − 8√2 + 3 − √2 + 3√2 = <b>3</b> (triệt tiêu sạch √2!)."]}, "c2": {"a": "(3x − 1)(5x + 10) = 0", "a_sol": "<b>x = 1/3 hoặc x = −2</b>.", "b": "(x + 3)/(x − 3) − (x − 3)/(x + 3) = 12/(x² − 9)", "b_trap": "ĐKXĐ: x ≠ ±3. Dùng ngay hằng đẳng thức (x + 3)² − (x − 3)² = 12x siêu nhanh!", "b_sol": "(x + 3)² − (x − 3)² = 12 ⇔ 12x = 12 ⇔ <b>x = 1</b> (nhận).", "c": "4(2x − 1) − 3x ≥ 2x + 5", "c_sol": "5x − 4 ≥ 2x + 5 ⇔ 3x ≥ 9 ⇔ <b>x ≥ 3</b>."}, "c3": {"text": "Từ đỉnh hải đăng cao AB = 45 m, nhìn thấy tàu C dưới góc hạ ∠xAC = 24°. Tính khoảng cách BC (làm tròn hàng đơn vị).", "svg": "<svg viewBox=\"0 0 320 150\" width=\"100%\" height=\"185\">\n        <line x1=\"20\" y1=\"125\" x2=\"295\" y2=\"125\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <line x1=\"75\" y1=\"24\" x2=\"255\" y2=\"24\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n        <rect x=\"75\" y=\"24\" width=\"12\" height=\"101\" fill=\"#fef08a\" stroke=\"#b45309\" stroke-width=\"1.8\"/>\n        <line x1=\"87\" y1=\"24\" x2=\"265\" y2=\"125\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n        <path d=\"M 130 24 A 43 43 0 0 1 124 46\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n        <text x=\"64\" y=\"20\" font-size=\"15\" font-weight=\"bold\">A</text>\n        <text x=\"260\" y=\"28\" font-size=\"14\" font-weight=\"bold\">x</text>\n        <text x=\"72\" y=\"144\" font-size=\"15\" font-weight=\"bold\">B</text>\n        <text x=\"262\" y=\"144\" font-size=\"15\" font-weight=\"bold\">C</text>\n        <text x=\"24\" y=\"80\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#b45309\">45 m</text>\n        <text x=\"135\" y=\"42\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">24°</text>\n        <text x=\"158\" y=\"143\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">BC = ?</text>\n    </svg>", "quiz_q": "Từ góc so le trong ∠ACB = 24°, biết cạnh ĐỐI (AB = 45 m) và cần tìm cạnh KỀ (BC). Ta dùng tỉ số nào?", "quiz_ans": "tan", "sol": "Vì Ax ∥ BC ⇒ ∠ACB = 24° (so le trong).<br><b>BC = AB / tan 24° = 45 / tan 24° ≈ 101,07 ≈ 101 (m)</b>."}, "c4": {"text": "Thảm hình vuông cạnh 2x (m) (x > 1), tâm có hình tròn bán kính x − 0,5 (m). a) Viết S phần thảm ngoài hình tròn theo x. b) Tính S khi x = 1,5 m.", "svg": "<svg viewBox=\"0 0 220 138\" width=\"100%\" height=\"175\">\n        <rect x=\"52\" y=\"18\" width=\"110\" height=\"110\" fill=\"#f3e8ff\" stroke=\"#7c3aed\" stroke-width=\"2.4\"/>\n        <circle cx=\"107\" cy=\"73\" r=\"35\" fill=\"#fde047\" stroke=\"#b45309\" stroke-width=\"2.2\"/>\n        <line x1=\"107\" y1=\"73\" x2=\"142\" y2=\"73\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n        <text x=\"86\" y=\"13\" font-size=\"14\" font-weight=\"bold\">2x (m)</text>\n        <text x=\"108\" y=\"67\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">x−0,5</text>\n    </svg>", "tip": "💡 Cẩn thận bình phương: (2x)² = 4x² (đừng quên bình phương số 2!) và (x − 0,5)² = x² − x + 0,25!", "sol_a": "<b>S = 4x² − 3,14(x² − x + 0,25) = 0,86x² + 3,14x − 0,785 (m²)</b>.", "sol_b": "Khi x = 1,5: <b>S = 4·2,25 − 3,14·1² = 9 − 3,14 = 5,86 (m²)</b>."}, "c5": {"text": "Tuần đầu 2 tổ may được 1 800 hộp khẩu trang. Tuần sau tổ I vượt 15%, tổ II vượt 20% nên cả hai may được 2 110 hộp. Hỏi tuần đầu mỗi tổ may bao nhiêu hộp?", "steps": ["Bước 1 (Gọi ẩn): Gọi x, y (hộp; x, y ∈ ℕ*) là số hộp tổ I và II may tuần đầu.", "Bước 2 (PT tuần đầu): <b>x + y = 1 800</b>.", "Bước 3 (PT tuần hai – vượt 15% = 1,15x; vượt 20% = 1,2y): <b>1,15x + 1,2y = 2 110</b>.", "Bước 4 (Giải hệ): 0,05y = 2 110 − 2 070 = 40 ⇒ <b>y = 800; x = 1 000</b>. Tổ I: 1 000 hộp, Tổ II: 800 hộp."]}, "c6": {"text": "Cho (O; R), dây BC cố định (< 2R), tiếp tuyến tại B, C cắt nhau tại A. M ∈ cung nhỏ BC, tiếp tuyến tại M cắt AB, AC tại D, E. a) CM OA ⊥ BC và chu vi ΔADE không đổi. b) CM ∠DOE không đổi.", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN:</b><br>• Chu vi ΔADE = AD + DE + AE = AD + (DM + ME) + AE → Thay <b>DM = DB, ME = EC</b> ⇒ Thành <b>AB + AC = 2AB</b> (không đổi)!<br>• ∠DOE = ∠DOM + ∠EOM = <b>½∠BOM + ½∠COM = ½∠BOC</b> (không đổi vì dây BC cố định)!", "sol_a": "• AB = AC, OB = OC ⇒ <b>OA ⊥ BC</b>.<br>• DB = DM, EC = EM ⇒ Chu vi ΔADE = (AD + DB) + (AE + EC) = <b>AB + AC = 2AB</b> (không đổi).", "sol_b": "OD, OE là tia phân giác ∠BOM, ∠COM ⇒ <b>∠DOE = (1/2)∠BOC</b>. Do dây BC cố định nên ∠BOC không đổi ⇒ ∠DOE không đổi."}}, {"num": "08", "theme": "Cây Xanh Gãy Bão & KCX Tân Thuận", "c1": {"expr": "H = 2√63 − 3√28 + 14/√7 − √(√7 − 4)²", "trap": "Bạn Vuông nhìn 63 và 28 thấy to nên sợ! Chỉ cần nhớ 63 = 9·7 và 28 = 4·7 là hai số hạng đầu TRIỆT TIÊU NHAU NGAY!", "steps": ["Bước 1: 2√63 = 6√7; 3√28 = 6√7; 14/√7 = 2√7.", "Bước 2: Vì √7 < √16 = 4 nên |√7 − 4| = 4 − √7.", "Bước 3: H = 6√7 − 6√7 + 2√7 − (4 − √7) = <b>3√7 − 4</b>."]}, "c2": {"a": "(4x − 8)(3x + 1) = 0", "a_sol": "<b>x = 2 hoặc x = −1/3</b>.", "b": "x/(x + 2) + 3/(x − 2) = (x² + 10)/(x² − 4)", "b_trap": "ĐKXĐ: x ≠ ±2. Cẩn thận phân phối x(x − 2) = x² − 2x!", "b_sol": "x(x − 2) + 3(x + 2) = x² + 10 ⇔ x² + x + 6 = x² + 10 ⇔ <b>x = 4</b> (nhận).", "c": "(5x − 2)/3 > (3x + 4)/2 − 1", "c_sol": "Nhân hai vế với 6 (đừng quên nhân cả số −1!): 10x − 4 > 9x + 12 − 6 ⇔ <b>x > 10</b>."}, "c3": {"text": "Cây cao 14 m bị bão làm gãy tại C, ngọn chạm đất tại D tạo góc ∠CDB = 32°. Tính chiều cao điểm gãy CB (làm tròn hàng phần mười).", "svg": "<svg viewBox=\"0 0 320 155\" width=\"100%\" height=\"185\">\n        <line x1=\"20\" y1=\"130\" x2=\"295\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <polygon points=\"80,130 80,22 255,130\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.6\"/>\n        <rect x=\"80\" y=\"116\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n        <path d=\"M 220 130 A 35 35 0 0 1 226 112\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n        <text x=\"72\" y=\"16\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n        <text x=\"72\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n        <text x=\"256\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">D</text>\n        <text x=\"18\" y=\"82\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">h</text>\n        <text x=\"148\" y=\"148\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\"></text>\n        <text x=\"178\" y=\"64\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">14 − h</text>\n        <text x=\"190\" y=\"122\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">32°</text>\n    </svg>", "quiz_q": "Đặt CB = h (cạnh ĐỐI) thì phần ngọn gãy CD = 14 − h (cạnh HUYỀN). Ta dùng tỉ số nào liên kết h và 14 − h?", "quiz_ans": "sin", "sol": "sin 32° = h/(14 − h) ⇒ h(1 + sin 32°) = 14·sin 32° ⇒ <b>h = (14·sin 32°)/(1 + sin 32°) ≈ 4,8 (m)</b>."}, "c4": {"text": "Sân chơi HCN 4x × 2x (m) (x > 2), hai đầu sân lát gạch 2 nửa hình tròn bán kính x hướng vào trong. a) Viết S phần trồng cỏ theo x. b) Tìm x khi S = 121,5 m².", "svg": "<svg viewBox=\"0 0 295 124\" width=\"100%\" height=\"168\">\n        <rect x=\"38\" y=\"20\" width=\"196\" height=\"86\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.4\"/>\n        <path d=\"M 38 20 A 43 43 0 0 1 38 106 Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n        <path d=\"M 234 20 A 43 43 0 0 0 234 106 Z\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n        <text x=\"114\" y=\"14\" font-size=\"14\" font-weight=\"bold\">4x (m)</text>\n        <text x=\"240\" y=\"68\" font-size=\"14\" font-weight=\"bold\">2x (m)</text>\n    </svg>", "tip": "💡 Mẹo nhìn hình 5 giây: 2 nửa hình tròn bán kính x ghép lại thành 1 HÌNH TRÒN bán kính x (diện tích 3,14x²)! Lấy HCN trừ hình tròn là xong!", "sol_a": "<b>S = 4x·2x − 3,14x² = 8x² − 3,14x² = 4,86x² (m²)</b>.", "sol_b": "4,86x² = 121,5 ⇔ x² = 25 ⇒ <b>x = 5 (m)</b> (do x > 2)."}, "c5": {"text": "Hai phân xưởng KCX Tân Thuận kế hoạch làm 720 sản phẩm. Thực tế phân xưởng I vượt 10%, phân xưởng II vượt 15% nên đạt 812 sản phẩm. Tính kế hoạch mỗi phân xưởng.", "steps": ["Bước 1 (Gọi ẩn): Gọi x, y (sản phẩm; x, y ∈ ℕ*) là kế hoạch phân xưởng I và II.", "Bước 2 (PT kế hoạch): <b>x + y = 720</b>.", "Bước 3 (PT thực tế): <b>1,1x + 1,15y = 812</b>.", "Bước 4 (Giải hệ): 0,05y = 812 − 792 = 20 ⇒ <b>y = 400; x = 320</b>. Phân xưởng I: 320 sp, Phân xưởng II: 400 sp."]}, "c6": {"text": "Cho (O; R) đường kính AB, C ∈ (O). Tiếp tuyến tại A cắt tia BC tại D; M là trung điểm AD. a) CM MC là tiếp tuyến (O). b) CM MO ⊥ AC và BC·BD = 4R².", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN:</b><br>• Ý a: CM MC tiếp tuyến ⇐ CM <b>∠MCO = 90°</b> ⇐ <b>ΔMCO = ΔMAO (c.c.c)</b> ⇐ Cần <b>MC = MA</b> (trung tuyến ứng cạnh huyền AD trong ΔACD vuông tại C!).<br>• Ý b: BC·BD = 4R² = AB² ⇐ <b>ΔBAC ∽ ΔBDA (g.g)</b>!", "sol_a": "OC = AB/2 ⇒ ∠ACB = 90° ⇒ ΔACD vuông tại C có trung tuyến CM = MA. Suy ra ΔMAO = ΔMCO (c.c.c) ⇒ ∠MCO = ∠MAO = 90° ⇒ <b>MC là tiếp tuyến (O)</b>.", "sol_b": "• MA = MC, OA = OC ⇒ <b>MO ⊥ AC</b>.<br>• ΔBAC ∽ ΔBDA (g.g) ⇒ BC/BA = BA/BD ⇒ <b>BC·BD = AB² = 4R²</b>."}}, {"num": "09", "theme": "Thả Diều & Công Viên Hình Vành Khuyên", "c1": {"expr": "K = 5√3 − √48 + 6/√3 + √(√3 − 5)²", "trap": "Bạn Vuông tách: √48 = 16√3! Sai ở đâu nhỉ? Đưa 16 ra ngoài dấu căn phải thành 4, tức √48 = 4√3!", "steps": ["Bước 1: √48 = 4√3; 6/√3 = 2√3.", "Bước 2: Vì √3 < 5 nên |√3 − 5| = 5 − √3.", "Bước 3: K = 5√3 − 4√3 + 2√3 + 5 − √3 = <b>5 + 2√3</b>."]}, "c2": {"a": "(2x + 8)(7x − 21) = 0", "a_sol": "<b>x = −4 hoặc x = 3</b>.", "b": "(x − 2)/(x + 1) − (x + 2)/(x − 1) = −6/(x² − 1)", "b_trap": "🚨 BẪY NGHIỆM NGOẠI LAI! ĐKXĐ x ≠ ±1 — giải ra x = 1 nhớ kiểm tra ngay!", "b_sol": "(x−2)(x−1) − (x+2)(x+1) = −6 ⇔ −6x = −6 ⇔ x = 1 (LOẠI ĐKXĐ!). Vậy <b>phương trình vô nghiệm</b>.", "c": "2(3x − 1) − 5 ≤ 4x + 7", "c_sol": "6x − 7 ≤ 4x + 7 ⇔ 2x ≤ 14 ⇔ <b>x ≤ 7</b>."}, "c3": {"text": "Dây diều dài BC = 80 m tạo góc 48° với phương ngang, tay cầm C cách mặt đất 1,2 m. Tính độ cao chiếc diều so với mặt đất (hàng phần mười).", "svg": "<svg viewBox=\"0 0 320 155\" width=\"100%\" height=\"185\">\n        <line x1=\"25\" y1=\"138\" x2=\"295\" y2=\"138\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <line x1=\"75\" y1=\"114\" x2=\"245\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"4,4\"/>\n        <line x1=\"75\" y1=\"114\" x2=\"245\" y2=\"20\" stroke=\"#dc2626\" stroke-width=\"2.8\"/>\n        <line x1=\"245\" y1=\"20\" x2=\"245\" y2=\"138\" stroke=\"#1e3a8a\" stroke-width=\"2.2\" stroke-dasharray=\"4,3\"/>\n        <line x1=\"75\" y1=\"114\" x2=\"75\" y2=\"138\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n        <path d=\"M 118 114 A 43 43 0 0 0 112 94\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n        <text x=\"58\" y=\"116\" font-size=\"15\" font-weight=\"bold\">C</text>\n        <text x=\"252\" y=\"24\" font-size=\"15\" font-weight=\"bold\">B</text>\n        <text x=\"252\" y=\"116\" font-size=\"15\" font-weight=\"bold\">A</text>\n        <text x=\"252\" y=\"142\" font-size=\"15\" font-weight=\"bold\">H</text>\n        <text x=\"130\" y=\"60\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">80 m</text>\n        <text x=\"124\" y=\"106\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">48°</text>\n        <text x=\"24\" y=\"132\" font-size=\"13\" font-weight=\"bold\">1,2 m</text>\n    </svg>", "quiz_q": "Biết dây diều BC = 80 m (cạnh HUYỀN), muốn tính đoạn AB (cạnh ĐỐI góc 48°) ta dùng tỉ số nào? (Rồi nhớ cộng 1,2 m!)", "quiz_ans": "sin", "sol": "AB = 80 · sin 48° ≈ 59,45 (m).<br>Độ cao so với mặt đất: <b>BH = 59,45 + 1,2 = 60,65 ≈ 60,7 (m)</b>."}, "c4": {"text": "Công viên vuông cạnh 2x (m) (x > 4), giữa có đài phun tròn r = 2 m, lối đi HÌNH VÀNH KHUYÊN bán kính ngoài x (m), còn lại trồng cỏ. a) Viết S₁ (vành khuyên) và S₂ (cỏ). b) Tìm x khi S₁ = 65,94 m² rồi tính S₂.", "svg": "<svg viewBox=\"0 0 240 144\" width=\"100%\" height=\"175\">\n        <rect x=\"52\" y=\"18\" width=\"114\" height=\"114\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.4\"/>\n        <circle cx=\"109\" cy=\"75\" r=\"49\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2.2\"/>\n        <circle cx=\"109\" cy=\"75\" r=\"20\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.2\"/>\n        <line x1=\"109\" y1=\"75\" x2=\"158\" y2=\"75\" stroke=\"#c2410c\" stroke-width=\"1.8\"/>\n        <line x1=\"109\" y1=\"75\" x2=\"109\" y2=\"55\" stroke=\"#0284c7\" stroke-width=\"1.8\"/>\n        <text x=\"88\" y=\"13\" font-size=\"14\" font-weight=\"bold\">2x (m)</text>\n        <text x=\"130\" y=\"70\" font-size=\"12\" font-weight=\"bold\" fill=\"#9a3412\">R=x</text>\n        <text x=\"112\" y=\"67\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">2m</text>\n    </svg>", "tip": "💡 Công thức vàng hình vành khuyên: S₁ = π(R² − r²) = 3,14(x² − 2²). Phần trồng cỏ S₂ là phần vuông ngoài hình tròn lớn bán kính x: S₂ = (2x)² − 3,14x²!", "sol_a": "• <b>S₁ = 3,14x² − 12,56 (m²)</b>.<br>• <b>S₂ = 4x² − 3,14x² = 0,86x² (m²)</b>.", "sol_b": "3,14x² − 12,56 = 65,94 ⇔ 3,14x² = 78,5 ⇔ x² = 25 ⇒ <b>x = 5 (m)</b>.<br>Khi đó <b>S₂ = 0,86 · 25 = 21,5 (m²)</b>."}, "c5": {"text": "Cửa hàng nhập 150 kg gồm xoài Cát Hòa Lộc (65 000 đ/kg) và xoài Keo (30 000 đ/kg). Bán hết thu được 7 300 000 đ. Tính khối lượng mỗi loại.", "steps": ["Bước 1 (Gọi ẩn): Gọi x, y (kg; x, y > 0) là khối lượng xoài Cát Hòa Lộc và xoài Keo.", "Bước 2 (PT tổng khối lượng): <b>x + y = 150</b>.", "Bước 3 (PT tổng tiền – rút gọn chia 5 000): 65 000x + 30 000y = 7 300 000 ⇔ <b>13x + 6y = 1 460</b>.", "Bước 4 (Giải hệ): 7x = 1 460 − 900 = 560 ⇒ <b>x = 80 kg (Cát Hòa Lộc); y = 70 kg (Keo)</b>."]}, "c6": {"text": "Cho (O; R), OP = 2R, 2 tiếp tuyến PA, PB. a) CM OP ⊥ AB, ΔPAB đều và tính S_PAB theo R. b) K ∈ cung nhỏ AB, tiếp tuyến tại K cắt PA, PB tại E, F. Tính chu vi ΔPEF theo R.", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN:</b><br>• ΔPAB đều ⇐ ΔPAB cân tại P (PA = PB) + góc đỉnh <b>∠APB = 60°</b> ⇐ <b>∠APO = 30°</b> (do sin∠APO = OA/OP = 1/2)!<br>• Chu vi ΔPEF = (PE + EK) + (PF + FK) = <b>PA + PB = 2R√3</b>!", "sol_a": "OP ⊥ AB. sin∠APO = R/(2R) = 1/2 ⇒ ∠APO = 30° ⇒ ∠APB = 60° ⇒ <b>ΔPAB đều</b> cạnh PA = R√3.<br><b>S_PAB = (3R²√3) / 4</b>.", "sol_b": "EK = EA, FK = FB ⇒ Chu vi ΔPEF = PA + PB = <b>2R√3</b>."}}, {"num": "10", "theme": "Sông Sài Gòn & Cao Tốc TP.HCM – Vũng Tàu", "c1": {"expr": "M = 2√32 − 3√18 + 8/√2 − √(2√2 − 3)²", "trap": "So sánh 2√2 và 3: 2√2 = √8 còn 3 = √9 ⇒ 2√2 < 3! Nhớ đổi dấu khi bỏ trị tuyệt đối!", "steps": ["Bước 1: 2√32 = 8√2; 3√18 = 9√2; 8/√2 = 4√2.", "Bước 2: Vì √8 < √9 nên |2√2 − 3| = 3 − 2√2.", "Bước 3: M = 8√2 − 9√2 + 4√2 − (3 − 2√2) = <b>5√2 − 3</b>."]}, "c2": {"a": "(6x + 3)(x − 5) = 0", "a_sol": "<b>x = −1/2 hoặc x = 5</b>.", "b": "3/(x − 1) + 2/(x + 1) = (4x + 5)/(x² − 1)", "b_trap": "ĐKXĐ: x ≠ ±1. Quy đồng cẩn thận hệ số 3(x + 1) + 2(x − 1)!", "b_sol": "3(x + 1) + 2(x − 1) = 4x + 5 ⇔ 5x + 1 = 4x + 5 ⇔ <b>x = 4</b> (nhận).", "c": "(2x + 3)/5 − (x − 1)/2 ≤ 1", "c_sol": "Nhân hai vế với 10: 2(2x + 3) − 5(x − 1) ≤ 10 ⇔ −x + 11 ≤ 10 ⇔ −x ≤ −1 ⇔ <b>x ≥ 1</b> (nhớ đổi chiều!)."}, "c3": {"text": "Đo chiều rộng khúc sông AB (AB ⊥ BC), biết BC = 60 m và ∠ACB = 56°. Tính chiều rộng AB (làm tròn hàng phần mười).", "svg": "<svg viewBox=\"0 0 320 155\" width=\"100%\" height=\"185\">\n        <line x1=\"20\" y1=\"130\" x2=\"295\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <polygon points=\"80,130 80,22 255,130\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.6\"/>\n        <rect x=\"80\" y=\"116\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"2\"/>\n        <path d=\"M 220 130 A 35 35 0 0 1 226 112\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n        <text x=\"72\" y=\"16\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n        <text x=\"72\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n        <text x=\"256\" y=\"148\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n        <text x=\"18\" y=\"82\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">AB = ?</text>\n        <text x=\"148\" y=\"148\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1d4ed8\">60 m</text>\n        <text x=\"178\" y=\"64\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\"></text>\n        <text x=\"190\" y=\"122\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#dc2626\">56°</text>\n    </svg>", "quiz_q": "Biết cạnh KỀ (BC = 60 m) và cần tìm cạnh ĐỐI (AB) của góc 56°. Ta dùng tỉ số nào?", "quiz_ans": "tan", "sol": "Xét ΔABC vuông tại B: <b>AB = BC · tan 56° = 60 · tan 56° ≈ 88,95 ≈ 89,0 (m)</b>."}, "c4": {"text": "Quảng trường HCN 4x × 3x (m) (x > 3), giữa có hồ tròn r = 3 m và viền hoa HÌNH VÀNH KHUYÊN bán kính ngoài x (m); còn lại lát đá. a) Viết S (đá) và S_vk theo x. b) Tìm x khi S = 886 m² rồi tính S_vk.", "svg": "<svg viewBox=\"0 0 295 130\" width=\"100%\" height=\"168\">\n        <rect x=\"38\" y=\"18\" width=\"190\" height=\"96\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2.4\"/>\n        <circle cx=\"133\" cy=\"66\" r=\"41\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n        <circle cx=\"133\" cy=\"66\" r=\"18\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.2\"/>\n        <line x1=\"133\" y1=\"66\" x2=\"174\" y2=\"66\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n        <text x=\"112\" y=\"13\" font-size=\"14\" font-weight=\"bold\">4x (m)</text>\n        <text x=\"234\" y=\"70\" font-size=\"14\" font-weight=\"bold\">3x (m)</text>\n        <text x=\"148\" y=\"61\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">x</text>\n        <text x=\"122\" y=\"70\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">r=3</text>\n    </svg>", "tip": "💡 Phần lát đá là toàn bộ HCN (12x²) trừ hình tròn lớn bán kính x (3,14x²) = 8,86x²! Viền hoa là hình vành khuyên 3,14(x² − 3²)!", "sol_a": "• <b>S = 12x² − 3,14x² = 8,86x² (m²)</b>.<br>• <b>S_vk = 3,14x² − 28,26 (m²)</b>.", "sol_b": "8,86x² = 886 ⇔ x² = 100 ⇒ <b>x = 10 (m)</b>.<br>Khi đó <b>S_vk = 3,14 · (100 − 9) = 285,74 (m²)</b>."}, "c5": {"text": "Ô tô đi TP.HCM – Vũng Tàu dài 100 km gồm chặng cao tốc (80 km/h) và chặng đô thị (40 km/h) hết tổng cộng 1 giờ 45 phút. Tính độ dài mỗi chặng.", "steps": ["Bước 1 (Đổi thời gian & Gọi ẩn): 1h45′ = 7/4 giờ. Gọi x, y (km; x, y > 0) là độ dài chặng cao tốc và đô thị.", "Bước 2 (PT tổng quãng đường): <b>x + y = 100</b>.", "Bước 3 (PT tổng thời gian): x/80 + y/40 = 7/4 ⇔ <b>x + 2y = 140</b>.", "Bước 4 (Trừ 2 phương trình): <b>y = 40 km (đô thị); x = 60 km (cao tốc)</b>."]}, "c6": {"text": "Nửa đường tròn (O; R) đường kính AB, C ∈ (O) (AC > BC). Tiếp tuyến Bx cắt AC tại D; E là trung điểm BD. a) CM EC là tiếp tuyến (O). b) Kẻ CH ⊥ AB tại H, CM AE đi qua trung điểm I của CH.", "tree": "🎯 <b>SƠ ĐỒ PHÂN TÍCH ĐI LÊN (Ý b – ĐỊNH LÍ THALES SIÊU ĐẸP!):</b><br>• Gọi I = AE ∩ CH. Muốn CM <b>IH = IC</b> mà đã có <b>EB = ED</b> (E trung điểm BD) ⇐ Chứng minh tỉ số <b>IH/EB = IC/ED</b>!<br>• Vì CH ∥ BD (cùng ⊥ AB), áp dụng hệ quả Thales cho 2 tam giác <b>ΔABE</b> và <b>ΔADE</b>:<br>  <b>IH/EB = AI/AE = IC/ED</b> ⇒ IH = IC!", "sol_a": "OC = AB/2 ⇒ ∠ACB = 90° ⇒ ΔBCD vuông tại C có trung tuyến CE = EB ⇒ ΔECO = ΔEBO (c.c.c) ⇒ ∠ECO = 90° ⇒ <b>EC là tiếp tuyến (O)</b>.", "sol_b": "Gọi I = AE ∩ CH. Do CH ∥ BD, theo hệ quả Thales trong ΔABE và ΔADE: <b>IH/EB = AI/AE = IC/ED</b>. Mà EB = ED ⇒ <b>IH = IC</b> (đpcm)."}}];
+const SLIDE_NAMES = ["Bìa", "HĐ1: Bắt lỗi (C1)", "HĐ2: Tiếp sức (C2)", "HĐ3: Kĩ sư (C3)", "HĐ4: Ghép hình (C4)", "HĐ5: Thám tử (C5)", "HĐ6: Sơ đồ ngược (C6)"];
+
+let curExam = 0;
+let curSlide = 0;
+let stepCount = 0;
+let scores = {1:0, 2:0, 3:0, 4:0};
+let muted = false, audioCtx = null;
+let timerInt = null, timerSec = 0;
+
+// Audio
+function tone(f, d=0.14, t='triangle', v=0.13) {
+    if (muted) return;
+    try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = t; o.frequency.value = f;
+        g.gain.setValueAtTime(v, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + d);
+    } catch(e){}
+}
+function fanfare() { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,0.2,'triangle',0.14), i*85)); }
+function toggleMute() { muted = !muted; document.getElementById('muteBtn').innerText = muted ? '🔇 Tắt' : '🔊 Tiếng'; }
+function toggleFS() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }
+
+// Scoreboard
+function addSc(t, d) {
+    scores[t] = Math.max(0, scores[t] + d);
+    document.getElementById('sc'+t).innerText = scores[t];
+    if (d > 0) tone(860, 0.12); else tone(220, 0.14, 'sawtooth', 0.08);
+}
+function resetScores() { [1,2,3,4].forEach(t=>{scores[t]=0; document.getElementById('sc'+t).innerText='0';}); showPodium(); }
+function showPodium() {
+    const arr = [1,2,3,4].map(t=>({t, s:scores[t]})).sort((a,b)=>b.s-a.s);
+    const medals = ['🥇','🥈','🥉','🎖️'];
+    document.getElementById('podiumList').innerHTML = arr.map((it, idx)=>`
+        <div class="podium-row ${idx===0?'first':''}">
+            <span>${medals[idx]} TỔ ${it.t}</span>
+            <span>${it.s} điểm</span>
+        </div>`).join('');
+    document.getElementById('podiumModal').style.display = 'flex';
+    fanfare();
+}
+
+// Timer
+function stopTimer() { clearInterval(timerInt); timerInt = null; }
+function startTimer(sec) {
+    stopTimer();
+    timerSec = sec;
+    updateTimerDisplay();
+    timerInt = setInterval(()=>{
+        timerSec--;
+        updateTimerDisplay();
+        if (timerSec > 0 && timerSec <= 5) tone(660, 0.08, 'square', 0.08);
+        if (timerSec <= 0) { stopTimer(); fanfare(); }
+    }, 1000);
+}
+function updateTimerDisplay() {
+    const el = document.getElementById('tmVal');
+    if (!el) return;
+    const m = String(Math.floor(timerSec/60)).padStart(2,'0');
+    const s = String(timerSec%60).padStart(2,'0');
+    el.innerText = `${m}:${s}`;
+    el.style.color = timerSec <= 10 ? '#fda4af' : '#fde047';
+}
+
+// Init dropdown
+document.getElementById('examSelect').innerHTML = EXAMS.map((e, i)=>
+    `<option value="${i}">Đề số ${e.num} – ${e.theme}</option>`
+).join('');
+
+function selectExam(idx) { curExam = idx; curSlide = 0; stepCount = 0; stopTimer(); render(); }
+function goSlide(i) { curSlide = Math.max(0, Math.min(6, i)); stepCount = 0; stopTimer(); render(); }
+function nextSlide() { goSlide(curSlide + 1); }
+function prevSlide() { goSlide(curSlide - 1); }
+
+function revealStep(maxSteps) {
+    if (stepCount < maxSteps) {
+        stepCount++;
+        tone(720, 0.1);
+        render();
+    }
+}
+function revealAll(maxSteps) { stepCount = maxSteps; fanfare(); render(); }
+
+function checkTrig(choice, correct, btn) {
+    if (choice === correct) {
+        btn.classList.add('ok');
+        const box = document.getElementById('trigSol');
+        if (box) box.style.display = 'block';
+        fanfare();
+    } else {
+        btn.classList.remove('no');
+        void btn.offsetWidth;
+        btn.classList.add('no');
+        tone(220, 0.2, 'sawtooth', 0.09);
+    }
+}
+
+function toggleEl(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    tone(740, 0.1);
+}
+
+function render() {
+    const ex = EXAMS[curExam];
+    const el = document.getElementById('slideEl');
+    document.getElementById('dotsEl').innerHTML = SLIDE_NAMES.map((n,i)=>
+        `<span class="dot ${i===curSlide?'active':''}" onclick="goSlide(${i})">${n}</span>`
+    ).join('');
+
+    // SLIDE 0: COVER
+    if (curSlide === 0) {
+        el.innerHTML = `
+        <div class="cover">
+            <div style="font-weight:800; color:#1e40af; font-size:16px; letter-spacing:0.8px;">TRƯỜNG THCS BA ĐÌNH • TỔ TOÁN – TIN HỌC • GV: THẦY QUANG</div>
+            <h1 style="font-size:34px; margin:10px 0 6px; color:#0f172a;">CHINH PHỤC ĐỀ ÔN TẬP CUỐI HỌC KÌ I — ĐỀ SỐ ${ex.num}</h1>
+            <div style="font-size:19px; color:#2563eb; font-weight:700;">Chủ đề thực tế: ${ex.theme} (Chuẩn 100% Phụ lục 5 – Toán 9)</div>
+            <div class="road-grid">
+                <div class="road-card" onclick="goSlide(1)"><b>🔍 HĐ 1 – Câu 1 (1,0đ)</b><span>Trò chơi "Bắt lỗi bạn Vuông" &amp; Bẫy trị tuyệt đối</span></div>
+                <div class="road-card" onclick="goSlide(2)"><b>🏃 HĐ 2 – Câu 2 (3,0đ)</b><span>Tiếp sức 3 chặng tốc độ (PT tích, Ẩn ở mẫu, BPT)</span></div>
+                <div class="road-card" onclick="goSlide(3)"><b>📐 HĐ 3 – Câu 3 (1,0đ)</b><span>Kĩ sư hiện trường: Chọn nhanh SIN / COS / TAN</span></div>
+                <div class="road-card" onclick="goSlide(4)"><b>🎨 HĐ 4 – Câu 4 (2,0đ)</b><span>Kiến trúc sư ghép hình: Mẹo nhìn hình trong 5 giây</span></div>
+                <div class="road-card" onclick="goSlide(5)"><b>🕵️ HĐ 5 – Câu 5 (1,0đ)</b><span>Thám tử lập bảng: Dịch lời văn thành Hệ PT</span></div>
+                <div class="road-card" onclick="goSlide(6)"><b>🧠 HĐ 6 – Câu 6 (2,0đ)</b><span>Sơ đồ tư duy ngược (Phân tích đi lên) Hình học</span></div>
+            </div>
+            <button class="btn btn-blue" style="font-size:20px; padding:13px 36px; border-radius:30px;" onclick="nextSlide()">▶ BẮT ĐẦU HÀNH TRÌNH ĐỀ SỐ ${ex.num}</button>
+            <div style="margin-top:12px; font-size:13.5px; color:#64748b;">Mẹo: Dùng phím <b>← / →</b> chuyển hoạt động • <b>Space</b> mở bước tiếp theo • <b>F</b> toàn màn hình.</div>
+        </div>`;
+        return;
+    }
+
+    // SLIDE 1: CAU 1 - BAT LOI BAN VUONG
+    if (curSlide === 1) {
+        const c1 = ex.c1;
+        el.innerHTML = `
+        <div class="slide-hdr">
+            <h2>🔍 HOẠT ĐỘNG 1 (CÂU 1 – 1,0đ): TRÒ CHƠI "BẮT LỖI BẠN VUÔNG"</h2>
+            <div class="timer-box">
+                <span class="timer-val" id="tmVal">01:00</span>
+                <button class="tbtn" onclick="startTimer(60)">▶ 60s</button>
+                <button class="tbtn" onclick="stopTimer()">⏹</button>
+            </div>
+        </div>
+        <div class="slide-body">
+            <div class="expr-banner">${c1.expr}</div>
+            <div class="trap-box"><b>🚨 THỬ THÁCH PHÁT HIỆN LỖI SAI (60 giây cho 4 tổ thảo luận):</b><br>${c1.trap}</div>
+            <div style="flex:1;">
+                ${stepCount === 0 ? `<div style="border:2px dashed #cbd5e1; border-radius:10px; padding:24px; text-align:center; color:#64748b; font-size:17px;">Mời đại diện tổ giơ tay nhanh nhất chỉ ra lỗi sai → Cộng ngay <b>+10 điểm</b> trên bảng điểm, sau đó bấm <b>"Mở bước sửa chuẩn"</b>!</div>` : ''}
+                ${c1.steps.slice(0, stepCount).map(s=>`<div class="step-item">✅ ${s}</div>`).join('')}
+            </div>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button class="btn btn-green" onclick="revealStep(${c1.steps.length})">➕ Mở bước tiếp theo (Space)</button>
+                <button class="btn btn-blue" onclick="revealAll(${c1.steps.length})">👁️ Hiện toàn bộ lời giải</button>
+            </div>
+        </div>`;
+        return;
+    }
+
+    // SLIDE 2: CAU 2 - TIEP SUC 3 CHANG
+    if (curSlide === 2) {
+        const c2 = ex.c2;
+        el.innerHTML = `
+        <div class="slide-hdr green">
+            <h2>🏃 HOẠT ĐỘNG 2 (CÂU 2 – 3,0đ): TIẾP SỨC 3 CHẶNG TỐC ĐỘ</h2>
+            <div class="timer-box">
+                <span class="timer-val" id="tmVal">03:00</span>
+                <button class="tbtn" onclick="startTimer(180)">▶ 3 Phút</button>
+                <button class="tbtn" onclick="stopTimer()">⏹</button>
+            </div>
+        </div>
+        <div class="slide-body">
+            <div class="tip-box"><b>📋 Luật chơi Tiếp sức:</b> Mỗi tổ cử 3 bạn nối tiếp nhau lên bảng (hoặc bảng phụ): Bạn 1 giải <b>Chặng a</b> → Bạn 2 giải <b>Chặng b</b> → Bạn 3 giải <b>Chặng c</b>! Hoàn thành đúng cả 3 chặng nhanh nhất: <b>+15 điểm</b>!</div>
+            <div class="relay-grid">
+                <div class="relay-card">
+                    <div>
+                        <h3>🟢 Chặng a: Phương trình tích (NB)</h3>
+                        <div class="relay-eq">${c2.a}</div>
+                        <div class="relay-sol" id="rsolA">${c2.a_sol}</div>
+                    </div>
+                    <button class="btn btn-green" onclick="toggleEl('rsolA')">✨ Hiện / Ẩn Đáp án a</button>
+                </div>
+                <div class="relay-card" style="border-color:#f59e0b;">
+                    <div>
+                        <h3 style="color:#b45309;">🟠 Chặng b: PT chứa ẩn ở mẫu (TH)</h3>
+                        <div class="relay-eq">${c2.b}</div>
+                        <div style="font-size:14px; color:#b45309; background:#fef3c7; padding:7px 10px; border-radius:6px; margin-bottom:6px;">⚠️ ${c2.b_trap}</div>
+                        <div class="relay-sol" id="rsolB">${c2.b_sol}</div>
+                    </div>
+                    <button class="btn btn-amber" onclick="toggleEl('rsolB')">✨ Hiện / Ẩn Đáp án b</button>
+                </div>
+                <div class="relay-card" style="border-color:#2563eb;">
+                    <div>
+                        <h3 style="color:#1d4ed8;">🔵 Chặng c: Bất phương trình (TH)</h3>
+                        <div class="relay-eq">${c2.c}</div>
+                        <div style="font-size:14px; color:#1e40af; background:#dbeafe; padding:7px 10px; border-radius:6px; margin-bottom:6px;">💡 Nhớ quy tắc: Nhân/chia hai vế với SỐ ÂM phải ĐỔI CHIỀU!</div>
+                        <div class="relay-sol" id="rsolC">${c2.c_sol}</div>
+                    </div>
+                    <button class="btn btn-blue" onclick="toggleEl('rsolC')">✨ Hiện / Ẩn Đáp án c</button>
+                </div>
+            </div>
+        </div>`;
+        return;
+    }
+
+    // SLIDE 3: CAU 3 - KI SU HIEN TRUONG (SIN / COS / TAN)
+    if (curSlide === 3) {
+        const c3 = ex.c3;
+        el.innerHTML = `
+        <div class="slide-hdr amber">
+            <h2>📐 HOẠT ĐỘNG 3 (CÂU 3 – 1,0đ): KĨ SƯ HIỆN TRƯỜNG – CHỌN ĐÚNG TỈ SỐ</h2>
+            <div class="timer-box">
+                <span class="timer-val" id="tmVal">01:30</span>
+                <button class="tbtn" onclick="startTimer(90)">▶ 90s</button>
+                <button class="tbtn" onclick="stopTimer()">⏹</button>
+            </div>
+        </div>
+        <div class="slide-body">
+            <div class="two-col">
+                <div class="col-l">
+                    <div class="prob-box">${c3.text}</div>
+                    <div class="svg-card">${c3.svg}</div>
+                </div>
+                <div class="col-r">
+                    <div class="tip-box"><b>🎮 MINI-GAME 1 CHẠM (Trước khi bấm máy tính!):</b><br>${c3.quiz_q}</div>
+                    <div class="trig-btns">
+                        <button class="trig-btn" onclick="checkTrig('sin','${c3.quiz_ans}',this)">SIN<br><small style="font-size:13px;">Đối / Huyền</small></button>
+                        <button class="trig-btn" onclick="checkTrig('cos','${c3.quiz_ans}',this)">COS<br><small style="font-size:13px;">Kề / Huyền</small></button>
+                        <button class="trig-btn" onclick="checkTrig('tan','${c3.quiz_ans}',this)">TAN<br><small style="font-size:13px;">Đối / Kề</small></button>
+                    </div>
+                    <div class="step-item" id="trigSol" style="display:none; font-size:19px;">
+                        🎉 <b>CHÍNH XÁC! Dùng ${c3.quiz_ans.toUpperCase()}!</b><br><br>
+                        📝 <b>Lời giải chuẩn:</b><br>${c3.sol}
+                    </div>
+                    <div style="margin-top:auto;">
+                        <button class="btn btn-green" onclick="toggleEl('trigSol')">👁️ Mở / Ẩn Lời giải chi tiết</button>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+        return;
+    }
+
+    // SLIDE 4: CAU 4 - KIEN TRUC SU GHEP HINH
+    if (curSlide === 4) {
+        const c4 = ex.c4;
+        const steps4 = [
+            "<b>Ý a) Biểu thức thu gọn:</b><br>" + c4.sol_a,
+            "<b>Ý b) Tính giá trị / Tìm x:</b><br>" + c4.sol_b
+        ];
+        el.innerHTML = `
+        <div class="slide-hdr green">
+            <h2>🎨 HOẠT ĐỘNG 4 (CÂU 4 – 2,0đ): KIẾN TRÚC SƯ SÁNG TẠO – GHÉP HÌNH NHANH</h2>
+            <div class="timer-box">
+                <span class="timer-val" id="tmVal">04:00</span>
+                <button class="tbtn" onclick="startTimer(240)">▶ 4 Phút</button>
+                <button class="tbtn" onclick="stopTimer()">⏹</button>
+            </div>
+        </div>
+        <div class="slide-body">
+            <div class="two-col">
+                <div class="col-l">
+                    <div class="prob-box">${c4.text}</div>
+                    <div class="svg-card">${c4.svg}</div>
+                </div>
+                <div class="col-r">
+                    <div class="tip-box">${c4.tip}</div>
+                    <div style="flex:1;">
+                        ${stepCount === 0 ? `<div style="border:2px dashed #cbd5e1; border-radius:10px; padding:24px; text-align:center; color:#64748b; font-size:16.5px;">Cho các nhóm thảo luận 4 phút viết biểu thức rút gọn ra bảng phụ, sau đó bấm mở lần lượt <b>Ý a</b> và <b>Ý b</b>!</div>` : ''}
+                        ${steps4.slice(0, stepCount).map(s=>`<div class="step-item">${s}</div>`).join('')}
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <button class="btn btn-green" onclick="revealStep(2)">➕ Mở ý tiếp theo (Space)</button>
+                        <button class="btn btn-blue" onclick="revealAll(2)">👁️ Hiện cả 2 ý</button>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+        return;
+    }
+
+    // SLIDE 5: CAU 5 - THAM TU LAP BANG HE PT
+    if (curSlide === 5) {
+        const c5 = ex.c5;
+        el.innerHTML = `
+        <div class="slide-hdr">
+            <h2>🕵️ HOẠT ĐỘNG 5 (CÂU 5 – 1,0đ): THÁM TỬ DỊCH LỜI VĂN THÀNH HỆ PHƯƠNG TRÌNH</h2>
+            <div class="timer-box">
+                <span class="timer-val" id="tmVal">04:00</span>
+                <button class="tbtn" onclick="startTimer(240)">▶ 4 Phút</button>
+                <button class="tbtn" onclick="stopTimer()">⏹</button>
+            </div>
+        </div>
+        <div class="slide-body">
+            <div class="prob-box" style="margin-bottom:14px; font-size:18px;">${c5.text}</div>
+            <div style="flex:1;">
+                ${stepCount === 0 ? `<div class="tip-box" style="text-align:center; padding:22px;"><b>💡 Quy trình 4 bước vàng giải bài toán bằng Hệ PT:</b><br>1️⃣ Gọi 2 ẩn x, y &amp; đặt ĐK → 2️⃣ Tìm câu chứa Tổng/Quan hệ 1 → 3️⃣ Tìm câu chứa Tiền/Tỉ lệ/Thời gian → 4️⃣ Giải hệ &amp; Kết luận!<br><br>Nhấn <b>"Mở bước tiếp theo"</b> để cùng cả lớp điền từng mảnh ghép!</div>` : ''}
+                ${c5.steps.slice(0, stepCount).map(s=>`<div class="step-item">🔑 ${s}</div>`).join('')}
+            </div>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button class="btn btn-green" onclick="revealStep(${c5.steps.length})">➕ Mở bước tiếp theo (Space)</button>
+                <button class="btn btn-blue" onclick="revealAll(${c5.steps.length})">👁️ Hiện trọn bộ lời giải</button>
+            </div>
+        </div>`;
+        return;
+    }
+
+    // SLIDE 6: CAU 6 - SO DO PHAN TICH DI LEN HINH HOC
+    if (curSlide === 6) {
+        const c6 = ex.c6;
+        const steps6 = [
+            "<b>📝 Trình bày chuẩn Ý a (HK I):</b><br>" + c6.sol_a,
+            "<b>📝 Trình bày chuẩn Ý b (HK I – Tam giác đồng dạng / Đường trung tuyến):</b><br>" + c6.sol_b
+        ];
+        el.innerHTML = `
+        <div class="slide-hdr purple">
+            <h2>🧠 HOẠT ĐỘNG 6 (CÂU 6 – 2,0đ): SƠ ĐỒ TƯ DUY NGƯỢC &amp; VỀ ĐÍCH</h2>
+            <div class="timer-box">
+                <span class="timer-val" id="tmVal">05:00</span>
+                <button class="tbtn" onclick="startTimer(300)">▶ 5 Phút</button>
+                <button class="tbtn" onclick="stopTimer()">⏹</button>
+            </div>
+        </div>
+        <div class="slide-body">
+            <div class="prob-box" style="margin-bottom:10px;">${c6.text}</div>
+            <div class="tree-box">${c6.tree}</div>
+            <div style="flex:1;">
+                ${stepCount === 0 ? `<div style="border:2px dashed #d8b4fe; border-radius:10px; padding:18px; text-align:center; color:#6b21a8; font-size:16.5px;">Cho các tổ nhìn Sơ đồ phân tích đi lên ở trên để tự viết lại bài chứng minh xuôi trong 5 phút, sau đó bấm mở lời giải chuẩn!</div>` : ''}
+                ${steps6.slice(0, stepCount).map(s=>`<div class="step-item">${s}</div>`).join('')}
+            </div>
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:10px;">
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-purple" onclick="revealStep(2)">➕ Mở lời giải tiếp (Space)</button>
+                    <button class="btn btn-blue" onclick="revealAll(2)">👁️ Hiện cả 2 ý</button>
+                </div>
+                <button class="btn btn-rose" onclick="showPodium()">🏆 VINH DANH TỔ VÔ ĐỊCH!</button>
+            </div>
+        </div>`;
+    }
+}
+
+document.addEventListener('keydown', (e)=>{
+    if (e.key === 'ArrowRight') nextSlide();
+    else if (e.key === 'ArrowLeft') prevSlide();
+    else if (e.key === 'f' || e.key === 'F') toggleFS();
+    else if (e.key === ' ') {
+        const ex = EXAMS[curExam];
+        if (curSlide === 1) { e.preventDefault(); revealStep(ex.c1.steps.length); }
+        else if (curSlide === 4 || curSlide === 6) { e.preventDefault(); revealStep(2); }
+        else if (curSlide === 5) { e.preventDefault(); revealStep(ex.c5.steps.length); }
+    }
+});
+
+render();
+</script>
+</body>
+</html>

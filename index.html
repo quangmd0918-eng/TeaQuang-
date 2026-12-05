@@ -238,6 +238,7 @@
                     <a href="#ve-thay-quang" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-600 hover:bg-amber-50 transition">Về Thầy TeaQuang</a>
                     <a href="#phuong-phap" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-600 hover:bg-amber-50 transition">Phương Pháp Đúc Kết</a>
                     <a href="#khoa-hoc" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-600 hover:bg-amber-50 transition">Khóa Học Trọng Tâm</a>
+                    <a href="#dao-tao-se-chia" class="px-3 py-2 rounded-xl text-sm font-bold text-orange-700 bg-amber-100/80 hover:bg-amber-200/80 transition">Đào Tạo - Sẻ Chia</a>
                     <a href="#lich-hoc" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-600 hover:bg-amber-50 transition flex items-center gap-1">
                         <span>Lịch Học & Cơ Sở</span>
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
@@ -281,6 +282,9 @@
                 </a>
                 <a href="#khoa-hoc" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-base font-semibold text-navy-900 hover:bg-amber-50">
                     <i data-lucide="award" class="w-5 h-5 text-amber-600"></i> Khóa Học Trọng Tâm
+                </a>
+                <a href="#dao-tao-se-chia" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-base font-bold text-orange-700 bg-amber-50 hover:bg-amber-100">
+                    <i data-lucide="presentation" class="w-5 h-5 text-orange-600"></i> Đào Tạo - Sẻ Chia
                 </a>
                 <a href="#lich-hoc" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-base font-semibold text-navy-900 hover:bg-amber-50">
                     <i data-lucide="calendar-clock" class="w-5 h-5 text-amber-600"></i> Lịch Học & Cơ Sở
@@ -972,6 +976,67 @@
     <!-- ==========================================================================
          BỘ LỌC LỊCH HỌC TƯƠNG TÁC & HỆ THỐNG CƠ SỞ (INTERACTIVE SCHEDULE EXPLORER)
     =========================================================================== -->
+        <!-- ==========================================================================
+         MỤC ĐÀO TẠO - SẺ CHIA (KHO BÀI GIẢNG & HỌC LIỆU TƯƠNG TÁC)
+    =========================================================================== -->
+    <section id="dao-tao-se-chia" class="py-16 sm:py-24 bg-gradient-to-b from-amber-50/70 to-ivory border-b border-amber-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="presentation" class="w-4 h-4 text-orange-600"></i>
+                        <span>Kho Học Liệu &amp; Bài Giảng Tương Tác</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900">
+                        Đào Tạo - <span class="text-gradient-warm">Sẻ Chia</span>
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base max-w-md">
+                    Tổng hợp các bài giảng tương tác, slide hoạt động lớp học và chuyên đề đúc kết được Thầy TeaQuang biên soạn, sẻ chia tới học sinh và quý thầy cô.
+                </p>
+            </div>
+
+            <!-- Danh sách Bài Giảng (Bổ sung nối tiếp các bài giảng mới tại đây) -->
+            <div id="dao-tao-se-chia-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <!-- BÀI GIẢNG MỚI NHẤT: SLIDE HOẠT ĐỘNG BỘ 10 ĐỀ HKI TOÁN 9 -->
+                <article class="card-hover-lift bg-white rounded-3xl border-2 border-amber-400 shadow-warm-lg flex flex-col justify-between overflow-hidden">
+                    <div class="bg-gradient-to-r from-navy-900 via-navy-700 to-orange-600 text-white px-5 py-3 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                            Mới Xuất Bản • 06/12/2026
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-amber-200">Toán 9 • HKI</span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold">Chuẩn Phụ lục 5 TP.HCM</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">70 Slide Tương Tác</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 leading-snug">
+                                Slide Hoạt Động Ôn Tập Bộ 10 Đề Cuối Học Kì I — Toán 9
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Bộ trình chiếu tương tác 10 đề (Đề 01 → Đề 10) tích hợp 6 trò chơi học tập: <em>Bắt lỗi bạn Vuông</em>, <em>Tiếp sức 3 chặng</em>, <em>Chọn nhanh SIN/COS/TAN</em>, <em>Mẹo ghép hình</em>, <em>Thám tử Hệ PT</em> và <em>Sơ đồ tư duy ngược Hình học</em> kèm Bảng điểm 4 tổ &amp; Đồng hồ đếm ngược.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-amber-100">
+                            <a href="./SLIDE_HOAT_DONG_ON_TAP_10_DE_HKI_TOAN_9.html" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <i data-lucide="play-circle" class="w-5 h-5"></i>
+                                <span>Mở Slide Trình Chiếu Tương Tác</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
     <section id="lich-hoc" class="py-16 sm:py-24 bg-ivory math-grid-bg border-b border-amber-900/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
