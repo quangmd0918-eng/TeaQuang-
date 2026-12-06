@@ -202,6 +202,10 @@
                 <a href="https://zalo.me/0907183481" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1">
                     <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Nhắn Zalo Tư Vấn
                 </a>
+                <span class="text-slate-600 hidden sm:inline">|</span>
+                <a href="https://www.youtube.com/@quangtruongtea" target="_blank" rel="noopener noreferrer" class="hover:text-white text-red-400 transition hidden sm:flex items-center gap-1">
+                    <i data-lucide="youtube" class="w-4 h-4"></i> YouTube Thay Quang
+                </a>
             </div>
         </div>
     </div>
@@ -549,6 +553,7 @@
                 </div>
 
             </div>
+
         </div>
     </section>
 
@@ -666,6 +671,7 @@
                 </div>
 
             </div>
+
         </div>
     </section>
 
@@ -785,6 +791,7 @@
                 </div>
 
             </div>
+
         </div>
     </section>
 
@@ -970,6 +977,7 @@
                 </div>
 
             </div>
+
         </div>
     </section>
 
@@ -1034,6 +1042,79 @@
                 </article>
 
             </div>
+            <!-- KÊNH YOUTUBE THAY QUANG (@quangtruongtea) - TÍCH HỢP TRỰC TIẾP -->
+            <div id="kenh-youtube" class="mt-12 rounded-3xl bg-navy-900 text-white border-2 border-red-500/40 shadow-navy overflow-hidden">
+                <div class="bg-gradient-to-r from-red-700 via-red-600 to-orange-600 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 font-extrabold text-sm sm:text-base">
+                        <i data-lucide="youtube" class="w-6 h-6 fill-white text-red-600"></i>
+                        <span>KÊNH YOUTUBE CHÍNH THỨC: THAY QUANG (@quangtruongtea)</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">435+ Video Bài Giảng Miễn Phí</span>
+                </div>
+
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                    <!-- Trình phát Video YouTube nhúng trực tiếp (tự động cập nhật video mới nhất) -->
+                    <div class="lg:col-span-7">
+                        <div class="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-white/15 shadow-xl bg-black">
+                            <iframe id="yt-main-player"
+                                class="w-full h-full"
+                                src="https://www.youtube.com/embed/videoseries?list=UUV5A3Q-8AoWq72z4tXwnDCQ"
+                                title="Kênh YouTube Thay Quang (@quangtruongtea)"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2.5 flex items-center gap-1.5">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span>Danh sách phát tự động đồng bộ video mới nhất từ kênh YouTube <strong>Thay Quang</strong>.</span>
+                        </p>
+                    </div>
+
+                    <!-- Thông tin kênh & chọn nhanh video tiêu biểu -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white">Học Toán Trực Quan Qua Video Cùng Thầy Quang</h3>
+                            <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                                Xem ngay hơn <strong>435 video</strong> ôn tập Toán 8, Toán 9, phim hoạt hình Toán học Doraemon và kỹ năng tạo động lực học tập ngay trên website.
+                            </p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Chọn nhanh video phát ngay:</div>
+                            <button type="button" onclick="playYtChannel('https://www.youtube.com/embed/videoseries?list=UUV5A3Q-8AoWq72z4tXwnDCQ')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-red-600/80 border border-white/10 text-xs sm:text-sm font-bold transition flex items-center gap-2.5">
+                                <i data-lucide="list-video" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                                <span>Danh sách Video mới nhất (Tự động cập nhật)</span>
+                            </button>
+                            <button type="button" onclick="playYtChannel('https://www.youtube.com/embed/5MUj2S5FH5g?autoplay=1')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-red-600/80 border border-white/10 text-xs sm:text-sm font-semibold transition flex items-center gap-2.5">
+                                <i data-lucide="play-circle" class="w-4 h-4 text-red-400 shrink-0"></i>
+                                <span>Tuần 13 – Chủ đề 4: Tạo động lực cho bản thân</span>
+                            </button>
+                            <button type="button" onclick="playYtChannel('https://www.youtube.com/embed/vM4dzHC7v0Q?autoplay=1')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-red-600/80 border border-white/10 text-xs sm:text-sm font-semibold transition flex items-center gap-2.5">
+                                <i data-lucide="play-circle" class="w-4 h-4 text-red-400 shrink-0"></i>
+                                <span>Toán 8: Ôn tập Chương IV – Định lí Thales</span>
+                            </button>
+                            <button type="button" onclick="playYtChannel('https://www.youtube.com/embed/MkHQxNq2ERY?autoplay=1')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-red-600/80 border border-white/10 text-xs sm:text-sm font-semibold transition flex items-center gap-2.5">
+                                <i data-lucide="play-circle" class="w-4 h-4 text-red-400 shrink-0"></i>
+                                <span>Toán 9: Bài 8 – Khai căn bậc hai (Phim Doraemon)</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <a href="https://www.youtube.com/@quangtruongtea?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs sm:text-sm text-center shadow-lg transition flex items-center justify-center gap-2">
+                                <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                                <span>Đăng Ký Kênh</span>
+                            </a>
+                            <a href="https://www.youtube.com/@quangtruongtea/videos" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 font-bold text-xs sm:text-sm text-center border border-white/15 transition flex items-center justify-center gap-2">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                                <span>Xem 435+ Video</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -1597,6 +1678,7 @@
                 </div>
 
             </div>
+
         </div>
     </section>
 
@@ -1719,6 +1801,12 @@
                                 <span>Zalo: 0907.183.481</span>
                             </a>
                         </li>
+                        <li>
+                            <a href="https://www.youtube.com/@quangtruongtea" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-white hover:text-red-400 font-bold transition">
+                                <i data-lucide="youtube" class="w-4 h-4 text-red-500"></i>
+                                <span>YouTube: Thay Quang (@quangtruongtea)</span>
+                            </a>
+                        </li>
                         <li class="pt-2 border-t border-white/10">
                             <a href="#lich-hoc" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:underline">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Xem bảng lịch học tương tác
@@ -1747,6 +1835,17 @@
     =========================================================================== -->
     <div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3.5">
         
+        <!-- Nút Kênh YouTube nổi bật -->
+        <a href="https://www.youtube.com/@quangtruongtea" target="_blank" rel="noopener noreferrer" aria-label="Kênh YouTube Thay Quang" class="group flex items-center gap-2.5">
+            <span class="hidden sm:inline-block px-3 py-1.5 rounded-xl bg-navy-900/90 text-white text-xs font-bold shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                YouTube Thay Quang (435+ video)
+            </span>
+            <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-red-600 hover:bg-red-500 text-white flex flex-col items-center justify-center shadow-xl transition transform hover:scale-105 p-3">
+                <i data-lucide="youtube" class="w-6 h-6"></i>
+                <span class="text-[8px] font-extrabold uppercase tracking-tighter leading-none mt-0.5">YouTube</span>
+            </div>
+        </a>
+
         <!-- Nút Chat Zalo nổi bật -->
         <a href="https://zalo.me/0907183481" target="_blank" rel="noopener noreferrer" aria-label="Chat Zalo 0907183481" class="group flex items-center gap-2.5">
             <span class="hidden sm:inline-block px-3 py-1.5 rounded-xl bg-navy-900/90 text-white text-xs font-bold shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
@@ -1958,6 +2057,8 @@
                 modal.classList.remove('hidden');
             }
         }
+
+        function playYtChannel(embedUrl) { const f = document.getElementById("yt-main-player"); if (f) f.src = embedUrl; }
 
         function closeConfirmationModal() {
             const modal = document.getElementById('confirmation-modal');
